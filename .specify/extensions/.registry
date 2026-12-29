@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "review": {
+      "version": "1.2.0",
+      "source": "local",
+      "manifest_hash": "sha256:484c626c384353c3485c0857c0c0ea9667026f5bbb7490aca4f0849fe77d0985",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.review.blend",
+          "speckit.review.verify",
+          "speckit.review.tasks",
+          "speckit.review.alignment",
+          "speckit.review.run",
+          "speckit.review.code",
+          "speckit.review.comments",
+          "speckit.review.tests",
+          "speckit.review.errors",
+          "speckit.review.types",
+          "speckit.review.simplify",
+          "speckit.review.test-rules",
+          "speckit.review.thorough"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-29T21:29:52.739646+00:00"
+    }
+  }
+}

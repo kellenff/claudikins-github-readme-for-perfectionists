@@ -1,0 +1,28 @@
+# Review Extension Configuration
+#
+# Copy this file to your project as .specify/extensions/review/review-config.yml
+# and adjust settings as needed. All settings are optional — defaults apply
+# when omitted.
+
+# ── Agent Toggles ─────────────────────────────────────────────────────
+# Control which agents run during a full review (speckit.review.run).
+# Set to false to skip an agent. Direct agent commands (e.g.,
+# speckit.review.errors) always run regardless of this setting.
+agents:
+  code: true
+  comments: true
+  tests: true
+  errors: true
+  types: true
+  simplify: true
+# ── Model Overrides ───────────────────────────────────────────────────
+# Send a role to a different subagent in this project. Each value is the
+# name of a subagent defined in your harness; that subagent picks the model.
+# Used by speckit.review.run, .blend and .verify. Unlisted roles keep their
+# default. Keep verifiers in a different model family from the finders.
+#
+# Roles: code, errors, tests, types, comments, simplify, second-code-pass,
+#        verify-a, verify-b, verify-c, verify-d, escalate, budget
+# models:
+#   code: my-code-reviewer
+#   verify-a: my-verifier
