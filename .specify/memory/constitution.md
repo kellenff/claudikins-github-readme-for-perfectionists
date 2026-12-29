@@ -1,50 +1,75 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# GitHub README for Perfectionists Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Evidence Before Prose
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every claim in a generated README MUST trace to the target codebase, its history, the user, or
+cited research. Commands shown as runnable MUST be run, or be marked as unverified. Metrics MUST
+NOT be invented. Limitations MUST be stated where they affect the reader.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: a confident, wrong README costs the reader more than a missing one.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Anti-Slop Output (NON-NEGOTIABLE)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Generated READMEs MUST contain none of the words banned in
+`skills/pen-wielding/references/style-guide.md`, no em dashes, and no "The Problem / The Solution"
+framing. The same rules apply to this repository's README. Text that quotes a banned word to ban
+it or to show a bad example is exempt. That style guide is the single source of the word list.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: the plugin cannot enforce a standard that it fails.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Ordered Pipeline
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The phases run in this order: `deep-dive`, `crystal-ball`, `brain-jam`, `think-tank`,
+`pen-wielding`. Each phase MUST produce a named output that the next phase consumes.
+`pen-wielding` MUST NOT draft until all four earlier outputs exist. Nothing is written to the
+user's `README.md` or committed without the user's approval.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: drafting before research produces the filler the plugin exists to remove.
+
+### IV. Prompts Are the Product
+
+The product is Markdown: commands, skills, and reference files. Rules MUST live in one place and
+be referenced from elsewhere. A skill description MUST say when to use the skill. Detail that only
+one step needs MUST go in that skill's `references/` directory. New runtime code or dependencies
+MUST be justified in the plan.
+
+Rationale: duplicated instructions drift apart, and the model then follows either one.
+
+### V. Verify by Running
+
+A change to a command or skill MUST be checked by running the affected phase against a real
+repository and recording what happened. A change to a handoff MUST also run the receiving phase.
+Reading the diff is not sufficient evidence that a prompt works.
+
+Rationale: there is no test suite, and prompt behaviour is only visible at run time.
+
+## Plugin Constraints
+
+- The repository MUST remain an installable Claude Code plugin with a valid
+  `.claude-plugin/plugin.json`.
+- External tools such as Gemini via `claudikins-tool-executor` MUST stay optional. Each phase that
+  uses one MUST work without it.
+- Secrets and private user data found while analysing a codebase MUST NOT be copied into a README
+  or sent to an external service without the user's explicit approval.
+
+## Development Workflow
+
+- Feature work follows Spec Kit: specify, plan, tasks, implement. Small fixes MAY skip it.
+- Work happens on a branch and merges to `main`.
+- A release MUST update the version in `plugin.json` and add a `CHANGELOG.md` entry, following
+  Semantic Versioning.
+- A change to user-visible behaviour MUST update `README.md` in the same branch.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution takes precedence over other development guidance in this repository.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- **Amendment**: change this file in a reviewed commit that states what changed and why.
+- **Versioning**: MAJOR removes or redefines a principle, MINOR adds or materially expands one,
+  PATCH clarifies wording.
+- **Compliance**: each plan and code review MUST check the change against these principles. An
+  exception MUST be written down with its reason in the plan or pull request.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-29 | **Last Amended**: 2026-12-29
