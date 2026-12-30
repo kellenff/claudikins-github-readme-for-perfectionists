@@ -8,6 +8,9 @@
 
 You are strictly FORBIDDEN from using these tokens. If the LLM predicts them, stop and rewrite.
 
+The source of this table is [lexicon.json](lexicon.json), which also lists every banned form of each word. The style checker
+reads it.
+
 | Banned Word      | The Signal                       | Replacement                         |
 | ---------------- | -------------------------------- | ----------------------------------- |
 | **Delve**        | "I don't know the specifics."    | Analyze, Investigate, Query, Check  |
@@ -23,7 +26,7 @@ You are strictly FORBIDDEN from using these tokens. If the LLM predicts them, st
 | **Robust**       | "Vague filler."                  | Fault-tolerant, Atomic, Idempotent  |
 | **Navigating**   | "Corporate waffle."              | Using, Working with, Handling       |
 | **Leverage**     | "MBA speak."                     | Use, Apply, Employ                  |
-| **Cutting-edge** | "Meaningless hyperbole."         | Modern, Current, 2025-compatible    |
+| **Cutting-edge** | "Meaningless hyperbole."         | Modern, Current                     |
 | **Empower**      | "Marketing fluff."               | Allow, Enable, Let                  |
 
 ## 2. Sentence Structure Patterns

@@ -1,6 +1,13 @@
 ---
 name: pen-wielding
 description: "Phase 5 of GRFP: writes the README from the approved results and publishes it. Use only when `grfp` or the user calls it by name."
+hooks:
+  PostToolUse:
+    - matcher: "Write|Edit"
+      hooks:
+        - type: command
+          command: 'command -v node >/dev/null 2>&1 && node "${CLAUDE_PLUGIN_ROOT}/scripts/grfp-lint.mjs" --hook 2>/dev/null || true'
+          timeout: 10
 ---
 
 Project root: ${CLAUDE_PROJECT_DIR}
@@ -36,8 +43,9 @@ resumed skips steps 3 and 4. State rules are in `state.md`, under the section na
 
 ### 1. Check that the style checker can run
 
-It needs Node.js 20 or later (`node --version`) and the file `${CLAUDE_PLUGIN_ROOT}/scripts/grfp-lint.mjs`. If either is
-missing, say which one, and ask whether to go on with a draft that is not checked. Then stop and wait. If the author does
+It needs Node.js 20 or later (`node --version`) and the file `${CLAUDE_PLUGIN_ROOT}/scripts/grfp-lint.mjs`. Use only
+the `node` on `PATH`, as the plugin's hook does; do not look for another one. If either is missing, say which one, and ask whether
+to go on with a draft that is not checked. Then stop and wait. If the author does
 not agree, stop without writing anything.
 
 ### 2. Load the guides

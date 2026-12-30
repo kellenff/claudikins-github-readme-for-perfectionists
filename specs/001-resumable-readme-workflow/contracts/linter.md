@@ -37,6 +37,9 @@ hooks:
 Keep the shell form. With `command: node` and `args`, a machine without Node.js shows a "hook failed" notice on every
 edit.
 
+Claude Code adds this hook when the skill is called, and does not add it again when a session is resumed in a new process. Step 6
+of `pen-wielding` runs the command line every time, so approval never depends on the hook.
+
 `--hook` reads the event JSON from stdin. It always exits 0 and never writes to stderr.
 
 | Case | Output |
@@ -78,9 +81,13 @@ kind of what it finds before masking it, so later steps can still use it.
 
 1. **Code and comments**, in one scan from the start of the file. Whichever opens first wins, and nothing inside it can
    open the other. Record, then mask, each one:
-   - Code: fenced blocks (backticks or tildes, unclosed ones run to the end), indented blocks after a blank line and outside
-     a list, `<pre>`, `<code>` and inline code.
-   - HTML comments, up to `-->`, or to the end if unclosed.
+   - Code: fenced blocks (backticks or tildes, unclosed ones run to the end), indented blocks, `<pre>`, `<code>` and inline
+     code. As on GitHub, an indented block starts wherever no paragraph is open, also in a list item, where it needs four
+     columns more than the item's text.
+   - HTML comments, up to `-->`. An unclosed one that starts a line runs to the end. In a sentence, a comment must close in its
+     paragraph, or it is text.
+
+   A block or comment that starts inside a list item or quote ends with it at the latest.
 2. **Exemptions**: read them from the recorded comments, so examples inside code do nothing.
 3. **Disabled regions**: hidden from every rule and count. An unmatched enable or a second disable is ignored.
    An unclosed disable is reported and hides nothing. An unclosed fence inside a region also covers the enable comment, as
@@ -88,9 +95,11 @@ kind of what it finds before masking it, so later steps can still use it.
 4. **Hidden code**: drop any code block recorded inside a disabled region.
 5. **Structure**: collect images, badges, headings, tables and `<svg>` elements, and join them with the remaining code
    blocks from step 1. `empty-alt`, `badge-count`, `visual-gap` and `problem-solution-heading` use these. Then mask
-   `<svg>`, `<style>` and `<script>` elements with everything inside them.
-6. **Prose**: also hide images with their alt text, link targets, reference definitions, autolinks, bare URLs, HTML
-   tags, and `~~`, `<del>` and `<s>` text. Link text stays.
+   `<svg>`, `<style>` and `<script>` elements with everything inside them. One without an end tag is only a tag, and hides
+   nothing after it. An unclosed table ends at its last row or cell. Tags are read as a browser reads them, so a missing
+   space between attributes does not matter. A Markdown image inside an HTML block is text, as on GitHub.
+6. **Prose**: also hide images with their alt text, link targets, reference definitions, autolinks, bare URLs of any scheme, email
+   and `git@host:path` addresses, emoji shortcodes, HTML tags, and `~`, `~~`, `<del>` and `<s>` text. Link text stays.
    `banned-word`, `em-dash`, `long-paragraph`, `reading-grade` and word counts use this text.
 7. **Word count for `visual-gap`**: also leave out all table text, because a table is itself a visual. The count
    restarts after the table's last row. `banned-word` and `em-dash` still check table text.
@@ -109,7 +118,8 @@ kind of what it finds before masking it, so later steps can still use it.
 - **Sentence end**: `.`, `!` or `?`, then optional closing quotes, brackets or emphasis, then the paragraph's
   end or whitespace not followed by a lower-case letter. No end after `e.g.`, `i.e.`, `etc.`, `vs.`, `cf.`,
   `approx.`, `no.`, `Mr.`, `Mrs.`, `Ms.`, `Dr.` or `St.`, unless the paragraph ends there. Remaining text
-  counts as one sentence.
+  counts as one sentence. A period after whitespace is a separator, not an end. A backslash at the end of a line is a line
+  break, not text.
 - **Syllables**: groups of `aeiouy`, minus a silent final `e` (not `le`), `es` or `ed` where silent; at least 1.
   A token without letters has 1.
 - **Grade**: `0.39 * words / sentences + 11.8 * syllables / words - 15.59`, over paragraphs and list items.
