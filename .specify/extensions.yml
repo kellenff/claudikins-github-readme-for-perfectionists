@@ -30,6 +30,15 @@ hooks:
     prompt: Run a thorough review of plan.md?
     description: Thorough review of the plan
     condition: null
+  before_tasks:
+  - extension: review
+    command: speckit.review.task-rules
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.review.task-rules?
+    description: End each user story with a refactor task
+    condition: null
   after_tasks:
   - extension: review
     command: speckit.review.thorough
