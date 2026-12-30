@@ -13,6 +13,9 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
 and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
 
+Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
+else until the author answers.
+
 ## Workflow
 
 1. Read the approved facts in `<project>/.grfp/1-facts.md`.
@@ -95,7 +98,7 @@ The body of `2-roadmap.md`, below its frontmatter. Security problems never appea
 - **Location:** [`file:line`, or "project" if it has no single place]
 - **Reason:** [why it matters, in plain English]
 - **Impact:** [High | Medium | Low]
-- **Public:** no
+- **Public:** [no | yes; always `no` until the author answers]
 ```
 
 `private-roadmap.md` uses the same item format, without frontmatter.

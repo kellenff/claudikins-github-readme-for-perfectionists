@@ -24,9 +24,10 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 1. Read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. If the read is refused, name that file and stop.
 2. Handle the argument as its section "Arguments to `grfp`" says. `--status` ends here.
 3. Read the saved results from disk, even if this conversation already mentions them.
-4. Give the commit warning if one is due, and wait for the answer.
-5. Choose the phase with "Choosing the next phase". Tell the author in one line which phase starts and why. If its result
-   is damaged, name the file and the missing or invalid field.
+4. Do the check in its section "Commit warning". If it asks something, stop and wait for the answer. If the author
+   accepts a refresh or asks to re-run a phase, that phase is the choice: skip step 5.
+5. Otherwise choose the phase with "Choosing the next phase". Tell the author in one line which phase starts and why. If its result
+   is damaged, name the file and the read error, or the missing or invalid field.
 6. Call that phase's skill with the Skill tool and `--from-grfp`, plus `--rerun` or `--rerun <commit>` where `state.md`
    says so. Do this for a waiting draft too.
 

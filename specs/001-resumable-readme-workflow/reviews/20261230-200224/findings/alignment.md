@@ -1,0 +1,3 @@
+# Findings: alignment
+
+No findings.

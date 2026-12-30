@@ -17,8 +17,10 @@ All state is in `.grfp/` at the project root. Rules for reading and writing it a
 | `4-blueprint.md` | Blueprint | `think-tank` | phase 5 |
 | `5-record.md` | Phase 5 record | `pen-wielding` | `grfp`, `pen-wielding` |
 | `README.draft.md` | Draft, README text only | `pen-wielding` | `pen-wielding`, linter |
+| `<name>.unreadable-<YYYYMMDD-HHMMSS>` | A result or draft that could not be read, set aside when its phase saved again | any phase | the author |
 | `README.baseline.md` | `README.md` as it was when the run started | `pen-wielding` | `pen-wielding` |
 | `README.baseline.new.md` | Same, for a run with no saved draft yet | `pen-wielding` | `pen-wielding` |
+| `README.baseline.tmp.md` | Unfinished copy of `README.md`; never compared or reused | `pen-wielding` | nobody |
 | `README.baseline.absent` | Empty; used instead when there was no `README.md` | `pen-wielding` | `pen-wielding` |
 | `declined-commits` | Commits for which a refresh was declined, one per line | any phase, `grfp` | any phase, `grfp` |
 | `archive/<YYYYMMDD-HHMMSS>/` | State moved by `--restart` | `grfp` | nobody |
@@ -41,8 +43,8 @@ Used by the five numbered files. The linter's hook also reads `status` from `5-r
 | `checked` | `yes`, `no`, or `no-agreed` (the author agreed to continue unchecked); always about the current draft text |
 | `baseline` | `file` or `absent` |
 
-A missing or invalid field makes the result damaged. So does a record without a draft, or a draft without a
-record.
+A result that exists but cannot be read is damaged, never missing. So is one with a missing or invalid field, a record
+without a draft, or a draft without a record. An unreadable `README.draft.md` makes the phase 5 result damaged too.
 
 ## Status transitions
 
@@ -77,8 +79,8 @@ URL, date read, dimension scores and total. If fewer than five were read, it say
 **Phase 5 record**:
 
 - *Evidence*: claim, source, and where it came from. Holds figures the author supplied while drafting.
-- *Commands*: command, `passed`, `failed-kept`, `not-run` (the author declined) or `not-asked`. None is
-  `not-asked` when approval is requested.
+- *Commands*: command, `passed`, `failed` (not decided yet), `failed-kept`, `not-run` (the author declined) or
+  `not-asked`. None is `failed` or `not-asked` when approval is requested.
 - *Exemptions*: each allowed word or disabled region, and that the author agreed.
 - *Omitted claims*: each claim left out for lack of a source, and what source would support it.
 

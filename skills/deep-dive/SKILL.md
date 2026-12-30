@@ -13,6 +13,9 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
 and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
 
+Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
+else until the author answers.
+
 ## Workflow
 
 1. **Load the checklist**: Read `${CLAUDE_PLUGIN_ROOT}/skills/deep-dive/references/what-to-extract.md`. Work through every section that applies

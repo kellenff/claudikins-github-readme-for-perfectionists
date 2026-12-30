@@ -16,7 +16,7 @@ read later (tested, research R16). So:
 ## Choosing the next phase
 
 On every turn that chooses a phase, `grfp` reads the five numbered files from disk, and checks that `5-record.md` and
-`README.draft.md` either both exist or are both missing. It takes the first phase that is not `approved`:
+`README.draft.md` either both exist and can be read, or are both missing. It takes the first phase that is not `approved`:
 
 | Its state | Action |
 | --- | --- |
@@ -39,8 +39,11 @@ later phase than the earliest, the commit that the warning named follows it: `--
 
 First, if an earlier result is not `approved`, name it and its state, show the command that fixes it, and stop.
 
-Whenever a result is damaged, an earlier one or the phase's own, also name the file and the missing or invalid field. For a
-phase 5 record without its draft, or the reverse, name the missing file. For the phase's own result, then run.
+Whenever a result is damaged, an earlier one or the phase's own, also name the file and the read error, or the missing or
+invalid field. For a phase 5 record without its draft, or the reverse, name the missing file. For the phase's own result, then run.
+
+Next, when run without `--from-grfp` and `--rerun`, do the check in "Commit warning" below. If it asks something, stop
+and wait for the answer. Until then, read nothing outside `.grfp/` and do no other step.
 
 For phase 5, a waiting draft is checked and its errors are fixed before it is shown.
 
@@ -55,15 +58,23 @@ auditor.
 
 When a run saves its first draft, do these in order, without stopping between them:
 
-1. Set this phase's own result to `outdated`, if it has a readable one, and then every later result.
+1. Set this phase's own result to `outdated`, and then every later result. If one of them, or `README.draft.md`, exists but
+   cannot be read, rename it to `<name>.unreadable-<YYYYMMDD-HHMMSS>` instead, so that an old approval cannot come back when
+   it is readable again. Tell the author the new name.
 2. Write the result with `status: draft`, the current commit and today's date.
 
 If this is interrupted, the same phase runs again. At worst that repeats work; stale work never stays approved.
 
+The Write tool rejects an existing file that was not read in this session, or that changed since. So read an existing file
+with the Read tool just before Write replaces it.
+
+If a write, copy, delete or move in `.grfp/` fails, at any time, stop there. Name the file, show the error, and say what was
+not saved. Do not ask for approval, report success or go on to another phase.
+
 Phase 5 replaces step 2 with this:
 
 1. Copy `README.baseline.new.md` over `README.baseline.md`. If `README.baseline.absent` exists instead, delete the
-   old baseline.
+   old baseline if there is one.
 2. Write `README.draft.md`.
 3. Write `5-record.md` with all the usual fields and `status: draft`, plus the `baseline` value and `checked: no`. Fill all four
    lists now: evidence, every command in the draft without a recorded result as `not-asked`, exemptions and omitted claims.
@@ -71,21 +82,23 @@ Phase 5 replaces step 2 with this:
 
 Step 2 can trigger style feedback from the hook. Finish steps 3 and 4 before acting on it.
 
-Revising a saved draft changes no other result's status and not the baseline. In phase 5, set `checked: no`
+Revising or approving a result keeps its `commit`, because the content still comes from that commit, and sets `updated`
+to today. Revising a saved draft changes no other result's status and not the baseline. In phase 5, set `checked: no`
 before the change, then check again as below.
 
 **The lists in `5-record.md` are saved as things happen, never collected for later.** Write each of these before asking the
 next question or going on: a source the author gives, a claim left out, an answer about a command, a command's result.
 Record an agreed exemption before adding it to the draft. After any other revision, update the lists to match the draft.
 
-Starting a phase changes no status. It may write only the ignore file, the two `README.baseline` files for an unsaved
+Starting a phase changes no status. It may write only the ignore file, the `README.baseline` files for an unsaved
 run, the private findings files, and `declined-commits`.
 
 ## Starting a phase 5 run
 
 This applies to a run, not to a resumed draft. If `README.baseline.new.md` or `README.baseline.absent` exists, an
 earlier run stopped before saving: keep it, so that edits made since then are still detected. Otherwise copy
-`README.md` to `README.baseline.new.md`, or create an empty `README.baseline.absent` if there is no `README.md`.
+`README.md` to `README.baseline.tmp.md`, replacing any old one, and rename that to `README.baseline.new.md` only if the copy
+succeeded. If there is no `README.md`, create an empty `README.baseline.absent` instead.
 
 A copy kept from a run abandoned long ago can cause one extra question before publishing. It cannot hide an edit.
 
@@ -112,16 +125,22 @@ showing anything. The answer covers every revision until the skill ends. An olde
 - An `outdated` or damaged result is never offered for approval.
 - **Phase 2 is approved in two writes, in this order.** Never just change `status` in place:
   1. Write every item not marked public to `private-roadmap.md`, replacing the file. Write it even if it is empty.
-  2. Write `2-roadmap.md` once, with only the public items and `status: approved`.
+  2. Write `2-roadmap.md` once, with only the public items, each marked `Public: yes`, and `status: approved`.
 
   If this stops after the first write, `2-roadmap.md` is still a complete draft and is shown again. An approved
   `2-roadmap.md` never contains an item that is not public.
 
 ## Commit warning
 
-- Current commit: `git -C <root> rev-parse --verify -q HEAD`. Any failure means `none`.
+- Current commit: `git -C <root> log -1 --no-show-signature --format=%H`. If it fails, the commit is `none`. That is
+  normal only when no saved result records a commit, and Git says that there are no commits yet, or that this is not a
+  repository and `<root>/.git` does not exist. For any other failure, such as Git missing, a broken or deleted branch or a
+  refused folder, show the error, say that changes since the saved results cannot be detected, ask whether to go on, and
+  wait for the answer. Ask this once in a conversation. `--status` shows the error without asking.
 - Warn when a `draft` or `approved` result records a commit other than `none` that differs from the current
   one, the current one is not `none`, and `declined-commits` does not list the current one.
+- If `declined-commits` exists but cannot be read, and the answer decides whether to warn, name the file and the error, and
+  stop until the author has restored access or deleted it. `--status` shows the error without stopping.
 - Name each such result. Offer to re-run from the earliest, or from one the author picks.
 - If they accept, call that phase with `--rerun`. It starts at once without checking again.
 - If they decline, add the current commit as a line in `declined-commits`.
@@ -144,13 +163,22 @@ showing anything. The answer covers every revision until the skill ends. An olde
 ## Publishing (phase 5)
 
 1. Require `checked: yes`, or `no-agreed`, and an approving reply.
-2. If `README.md` differs from the baseline and from the draft, or was created or deleted, show the
-   difference and ask. If declined, leave the file and the status alone.
-3. Write `README.md` from the draft with the Write tool, so that the automatic check runs, and confirm that they match
-   with `cmp -s`. If they differ, copy the draft with `cp`, compare again, and run the linter's command-line form on
-   `README.md`, because the hook does not see `cp`. With `checked: no-agreed`, skip that linter run. If the files still
-   differ, or the linter reports an error, treat it as a failed write.
-4. Only then set `5-record.md` to `approved`, and delete any `README.baseline.new.md` or `README.baseline.absent`. If the write failed, say so and keep the draft.
-5. Never commit.
+2. If the record says `baseline: file` and `README.baseline.md` is missing or cannot be read, or if a comparison in this
+   step fails, do not write `README.md`: go to step 5. If `README.md` differs from the baseline and from the draft, or was
+   created or deleted, show the difference and ask. If declined, leave the file and the status alone.
+3. If `README.md` changed, appeared or disappeared since step 2, including while waiting for an answer, do step 2 again. If
+   it exists, read it with the Read tool now. Then write it from the draft with the Write tool, so that the automatic check
+   runs. If that read or write is refused or fails, go to step 5 and never write the file another way. If the write
+   succeeded, compare the files with `cmp`: exit 0 means that they match, 1 that they differ, and anything else that the
+   comparison failed. On exit 1, the author may have just edited the file: show the difference and ask before replacing it. If it changes again before the
+   copy, show it and ask again. Only if they agree, copy the draft with `cp`, compare again, and run the linter's
+   command-line form on `README.md`, because the hook does not see `cp`. With `checked: no-agreed`, skip that linter run.
+   If they decline, a comparison failed, the files still differ, or the linter reports an error, go to step 5.
+4. Only then delete any `README.baseline.new.md` or `README.baseline.absent`, and after that set `5-record.md` to
+   `approved`. If either fails, go to step 5.
+5. If any step above failed, publishing is not finished. Keep the draft and the status. Tell the author the error, whether
+   `README.md` was changed, and that `README.baseline.md` holds the copy from the start of the run, if it does. If
+   that copy is lost, say that running phase 5 again makes a new one, and show the command with `--rerun`.
+6. Never commit.
 
 The baseline changes only when a new run saves its draft. Revising or resuming never changes it.

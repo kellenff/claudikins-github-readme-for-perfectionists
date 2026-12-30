@@ -3,7 +3,8 @@
 ## Skills
 
 Names are `/claudikins-grfp:<skill>`. None sets `disable-model-invocation` or `allowed-tools`. Each starts with the two path
-lines that [state.md](./state.md) requires.
+lines that [state.md](./state.md) requires. Every phase skill does "Starting a phase" from that file alone, before its own
+steps.
 
 Claude Code asks before the first read of a plugin's guide files (research R16). If a read is refused, the skill says
 which file it needs and stops. It never continues without its rules.
@@ -76,7 +77,8 @@ candidates were tried, or searches stop giving new ones. With none readable, it 
 1. Check that the linter can run: Node.js is 20 or later (`node --version`), and `<plugin>/scripts/grfp-lint.mjs` exists.
    If either check fails, say which one and ask whether to go on. If the author does not agree, stop.
 2. Load the evidence rule and all writing guides, also for a resumed draft, because it may need changes.
-3. Start the run as in [state.md](./state.md), and draft. Leave out unsourced claims.
+3. Start the run as in [state.md](./state.md), and draft. Leave out unsourced claims. Cross-check the draft against the saved
+   results.
 4. Save the draft with the whole save sequence, then act on any feedback from the hook.
 5. Compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
    remove it if the author declines. Never add an exemption without agreement.
@@ -86,7 +88,7 @@ candidates were tried, or searches stop giving new ones. With none readable, it 
 8. If the draft changed since the last check, repeat steps 5 and 6, then step 7 for any new command.
 9. Ask for approval and list: the check result, exemptions, commands not run, failed commands kept, and omitted claims, so
    the author can supply a source.
-10. Publish as in state.md, then show the same lists as the final summary.
+10. Publish as in state.md, then show the same lists as the final summary. Say that `README.md` was written only if it was.
 
 A resumed draft skips steps 3 and 4. All lists in steps 9 and 10 come from `5-record.md`, which state.md keeps up to date
 after every answer, so quitting at any question loses none of them.

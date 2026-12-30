@@ -28,8 +28,8 @@ evidence work is checked by a full five-phase run, which needs Gemini gone first
   `${CLAUDE_PLUGIN_ROOT}`, and stop if a guide read is refused (`contracts/state.md` "Paths", `contracts/skills.md`
   "Skills"). Never add `allowed-tools` or `disable-model-invocation`. Reference files write `<project>` and `<plugin>`.
 - **Every phase skill that is rewritten (T009, T010, T011, T015, T016)**: replace its `description` with the wording in the
-  `contracts/skills.md` table, and tell it to read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md` before its
-  first step.
+  `contracts/skills.md` table, and tell it to read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md` and do
+  "Starting a phase" before its first step.
 - **One owner per rule**: link to `state.md`, `privacy.md` or the owning guide. Do not restate it.
 - **Real runs**: use a scratch clone of a real repository with `claude --plugin-dir <this repo>`, never this working tree.
   T056 is the one exception, because it writes this repository's own README.
@@ -128,6 +128,7 @@ private files. The draft has no unsourced number and no marker.
 - [ ] T030 [P] [US2] In `skills/pen-wielding/references/structural-templates.md` section 13, replace "Use measurable metrics, not subjective claims" with "Compare only what a saved source supports", and say that the speed and bundle-size rows are left out unless sourced
 - [ ] T031 [P] [US2] In `skills/pen-wielding/references/anti-patterns.md`, change "Run the code yourself" to "Run the code, with the author's permission". This is the final wording for that row
 - [ ] T032 [US2] Run both evaluations with `claude plugin eval . --scaffold --allow-tools Write Edit Bash --runs 1 --no-publish --case <name>`. Expect no case or fixture error in `evals/`, and a trace in which `pen-wielding` stops to ask about the missing checker. Their scores fail until T044
+- [ ] T065 [US2] Support a root README with another letter case, such as `readme.md`. In `contracts/state.md` and `skills/grfp/references/state.md`, say that phase 5 uses the existing name for the baseline, comparison and publishing, and `README.md` only when there is none. Say the same for the hook in `contracts/linter.md`, before T036 tests it. Add a case to `quickstart.md` section 4: on a case-sensitive file system, a project with `readme.md` still has only that file after publishing
 - [ ] T033 [US2] On a real repository, run all five phases with planted markers and check the result by hand against both evaluations' graders. Run every case marked item 4 in `quickstart.md` section 4. Fix failures, then commit item 4
 
 **Checkpoint**: claims are sourced and private data stays private, confirmed by hand.
@@ -215,7 +216,7 @@ here, repeat every check in this phase that covers the changed file.
 
 ```text
 Setup (T001-T005) -> Foundational (T006-T007) -> US1 (T008-T013) -> US3 (T014-T018)
-  -> US2 (T019-T033) -> US4 (T034-T051) -> US5 (T052-T059) -> Polish (T060-T064)
+  -> US2 (T019-T033, T065) -> US4 (T034-T051) -> US5 (T052-T059) -> Polish (T060-T064)
 ```
 
 The stories run in sequence, because they edit the same skill files and each one's check uses the one before:

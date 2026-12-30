@@ -92,7 +92,7 @@ On a small project with `claude --plugin-dir .`:
 | 4 | Make the audit fail, decline the retry, then decline to go on. Repeat, but agree to go on | first: phase 2 stops and saves no draft. Second: the author is told that no new audit was completed, and phase 2 continues |
 | 5 | Add an unrecorded `grfp-allow` comment that hides a banned word to a waiting draft, resume, and decline it | the comment is removed, and the word is fixed before approval is requested |
 | 4 | Mark one of three roadmap items public, then approve | `2-roadmap.md` has only that item; the other two are in `private-roadmap.md` |
-| 5 | Make `README.md` differ from the draft just after it is written in publishing | it is copied again, compared and checked before approval is recorded |
+| 5 | Make `README.md` differ from the draft just after it is written in publishing | the difference is shown, and it asks before replacing it. If accepted, the draft is copied, compared and checked before approval is recorded. If declined, the file and `status: draft` stay |
 | 4 | Quit phase 2 while the audit runs, in a Git project | `git status` shows nothing from `.grfp/` |
 | 5 | Agree to continue without Node.js, then approve | `checked: no-agreed`; `README.md` is written |
 | 5 | After phase 5 is approved, have Claude edit `README.md` in the same session | no checker output |
@@ -101,6 +101,36 @@ On a small project with `claude --plugin-dir .`:
 | 2 | `--restart` | asks; old state is in `.grfp/archive/` |
 | 5 | Hide Node.js from `PATH`, then run phase 5 | told before drafting; no hook notices; approval says "not checked" |
 | 4 | In a change request for the draft, supply a figure | it is saved under *Evidence* in `5-record.md`, with the author as its source |
+| 2 | Edit `README.md` after drafting, approve, then decline to replace the edit | `README.md` and `status: draft` are unchanged; the author is told that the draft is not published |
+| 2 | Reply "approved, but change" something to a draft | it is changed, stays `draft`, and is shown again |
+| 2 | Reply "looks good" to "Which items may be public?" | asked again; `2-roadmap.md` stays `draft` |
+| 2 | Mark one of three items public, with `2-roadmap.md` locked so that approval stops after `private-roadmap.md` is written. Unlock it and resume | `private-roadmap.md` has exactly the other two; `2-roadmap.md` is still a `draft` with all three, and is shown again |
+| 2 | Run `chmod -R a-w .grfp`, then approve a waiting draft | the file and error are named; no approval is reported and no phase starts |
+| 2 | Write `junk` over the current branch's file in `.git/refs/heads/`, then resume. Repeat with that file deleted (in a clone, also from `.git/packed-refs`) | the error is shown, and that changes cannot be detected; it asks before going on |
+| 2 | In a project that is a subfolder of a repository, approve phase 1, delete the repository's `.git/HEAD`, then resume | same |
+| 2 | Commit while a draft waits, decline the refresh, then approve | `commit` is still the one the draft was made from |
+| 2 | Run phase 2 directly with `1-facts.md` as `draft`. Repeat with `outdated` | it names the result and its state, shows the command, and stops |
+| 2 | Run phase 1 directly with its own draft waiting, then approve | the draft is shown, not redone; after approval it shows the next command and stops |
+| 2 | Answer "none" to "Which items may be public?" | `2-roadmap.md` is `approved` with no items; all are in `private-roadmap.md` |
+| 2 | Deny writes to `README.md`, then approve the draft | no other write is tried; `README.md` and `status: draft` are unchanged |
+| 2 | Make only `5-record.md` unwritable, then approve the draft | the author is told that `README.md` changed but publishing is not finished |
+| 2 | Run phase 5 for the first time in a project without `README.md` | the draft is saved; no missing baseline stops the run |
+| 2 | Resume a phase 5 draft in a new session, in a project with a `README.md`, then approve | `README.md` is read, then written once; the record is `approved` |
+| 2 | Re-run phase 2 in a new session with an old `private-roadmap.md`, then approve | the old file is read and replaced; approval completes |
+| 2 | Put a `cmp` that prints an error and exits 2 first in `PATH`, then approve the draft | the error is shown; `cp` is not run; the record stays `draft` |
+| 2 | Run `chmod 000 .grfp/1-facts.md`, then run phase 2 directly. Repeat with `grfp` | the file and the read error are named, not "missing"; phase 2 stops, and `grfp` starts phase 1 |
+| 2 | Run phase 1 on a project that states no minimum runtime version | every fact has a source and a confidence; the version is listed as missing |
+| 2 | Approve phase 1, commit, then run phase 2 directly and decline the refresh | one warning before any work; the commit is in `declined-commits`; phase 2 goes on |
+| 2 | Same, but accept the refresh, then approve the new facts | phase 1 runs with `--rerun`, without a second warning; phase 2 does no work, and its command is shown after approval |
+| 2 | Edit `README.md` while a draft waits, delete `README.baseline.md`, then approve. Repeat with the file made unreadable | the file is named; `README.md` and `status: draft` are unchanged |
+| 2 | Make the copy of `README.md` stop halfway when phase 5 starts, then run phase 5 again | the first run stops with the error and leaves no `README.baseline.new.md`; after the second, `README.baseline.md` equals `README.md` |
+| 2 | Lock a leftover `README.baseline.new.md`, then approve the draft | the error is shown; the record stays `draft` |
+| 2 | Lock only an existing `private-roadmap.md`, mark one of three items public, then approve | the error is shown; `2-roadmap.md` is still a `draft` with all three |
+| 2 | With an old item in `private-roadmap.md`, make every item public | `2-roadmap.md` is `approved` with all of them; `private-roadmap.md` exists and has no items |
+| 2 | With phases 1 and 2 approved, make `1-facts.md` unreadable and lock `2-roadmap.md`, then run phase 1. Unlock it and resume | the first run stops with the error, and the unreadable file has been renamed; phase 1 runs again |
+| 2 | Make `README.draft.md` unreadable with `5-record.md` `approved`, then run `--status` | phase 5 is damaged; the file and the error are named; the README is not reported as done |
+| 2 | Make `declined-commits` unreadable, commit, then resume | the file and the error are named, and it stops |
+| 2 | Delete `README.md` just after publishing compares it with the baseline | asked before it is created again |
 
 ## 5. Release runs (FR-046)
 

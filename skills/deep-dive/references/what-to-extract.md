@@ -201,32 +201,6 @@
 - [ ] Unique features
 - [ ] Target audience
 
-### Research Parameters Template
-
-Before writing, capture context:
-
-```markdown
-### Research Parameters
-
-**Subject**: [What we're documenting]
-**Target Audience**: [Primary readers - who is this for?]
-**Goal**: [What success looks like - what should readers be able to do?]
-**Constraints**: [Limitations, must-haves, must-avoids]
-**Sources**: [Where information came from]
-```
-
-### Insight-to-Action Linking
-
-Map findings to README sections:
-
-| Research Finding                | Section It Informs             |
-| ------------------------------- | ------------------------------ |
-| Target audience characteristics | "Who This Is For" section      |
-| Common user problems            | "Features" framing             |
-| Competitor gaps                 | "Why This Project" positioning |
-| User language patterns          | Terminology choices            |
-| Installation friction points    | Quick Start optimisation       |
-
 ---
 
 ## 8. User Context (from Chat History)
@@ -274,7 +248,7 @@ The body of `1-facts.md`, below its frontmatter. End every fact with its source 
 
 ## Entry Points
 
-- [what it does]
+- [command, export or route]: [what it does]
 
 ## CI
 

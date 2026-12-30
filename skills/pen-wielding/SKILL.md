@@ -13,6 +13,9 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
 and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
 
+Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
+else until the author answers.
+
 The draft is `<project>/.grfp/README.draft.md`, and its record is `<project>/.grfp/5-record.md`. A waiting draft that is
 resumed skips steps 3 and 4. State rules are in `state.md`, under the section named in each step.
 
@@ -37,7 +40,7 @@ Read all four, also for a resumed draft:
 
 Save the baseline as "Starting a phase 5 run" says. Read the approved `1-facts.md`, `2-roadmap.md`, `3-angle.md` and
 `4-blueprint.md` in `<project>/.grfp/`, and draft the README from them. Leave out any claim that has no source in them,
-and note it for *Omitted claims*.
+and note it for *Omitted claims*. Then work through "Checks against saved results" below, and correct the draft.
 
 ### 4. Save the draft
 
@@ -75,11 +78,14 @@ ask again.
 ### 10. Publish
 
 Follow "Publishing (phase 5)". Never commit. Then show the lists from step 9 again as the final summary, including
-**not checked** where it applies, and say that `README.md` is written but not committed.
+**not checked** where it applies.
+
+Say that `README.md` is written but not committed only if `5-record.md` is now `approved`. Otherwise say that publishing is not
+finished, that the draft is still saved, and whether `README.md` was changed.
 
 ## Checks against saved results
 
-**Before finalising, cross-check against each preparatory step:**
+**Part of step 3. Cross-check the draft against each preparatory step:**
 
 #### Deep Dive Verification
 

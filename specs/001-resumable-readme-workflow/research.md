@@ -66,8 +66,8 @@ a throwaway plugin. "Documented" means read in the Claude Code docs, partly thro
 ## R7. Detecting README edits
 
 - **Decision**: keep a byte copy, `.grfp/README.baseline.md`, and compare with `cmp -s`. A run that has not
-  saved a draft keeps its copy in `README.baseline.new.md`, or an empty `README.baseline.absent` if there was no
-  file. Restarting such a run reuses it. It is deleted only after the draft and record are saved.
+  saved a draft keeps its copy in `README.baseline.new.md`, renamed from `README.baseline.tmp.md` once complete, or
+  an empty `README.baseline.absent` if there was no file. Restarting such a run reuses it. It is deleted only after the draft and record are saved.
 - **Rationale**: works without Git or a hash tool, catches uncommitted edits, creation and deletion, and lets
   the author see what changed. Reusing the copy means that a quit or crash can cause an extra question, but cannot
   hide an edit (FR-011).
@@ -75,8 +75,9 @@ a throwaway plugin. "Documented" means read in the Claude Code docs, partly thro
 
 ## R8. Publishing the approved draft
 
-- **Decision**: copy the draft with the Write tool, then require `cmp -s` to match. On mismatch, use `cp`
-  and run the linter's command-line form.
+- **Decision**: copy the draft with the Write tool, then require `cmp` to match. On mismatch, show the
+  difference and ask, because the author may have edited the file. If they agree, use `cp` and run the linter's
+  command-line form.
 - **Rationale**: Write triggers the automatic check that FR-032 asks for on `README.md`; `cmp` proves that the
   approved text was not changed while being written.
 
