@@ -131,7 +131,7 @@
 - [ ] Build status badge available (CI workflow)
 - [ ] Coverage badge available (`codecov/codecov-action`)
 - [ ] Version/package badge available (release workflow or package registry)
-- [ ] License badge needed
+- [ ] License badge available
 
 ---
 

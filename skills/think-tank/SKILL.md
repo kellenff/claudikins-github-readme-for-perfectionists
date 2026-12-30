@@ -14,7 +14,7 @@ Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.
 and hands over. Then read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md` and follow it throughout. If the read of any guide file is refused,
 name that file and stop. Never continue without its rules.
 
-Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
+Then do the section "Starting a phase" of `state.md`, alone and before any step below. If that ends in a question or a stop, do nothing
 else until the author answers.
 
 ## Step 1: Load the results and standards
@@ -93,42 +93,8 @@ Every research finding should connect to a README section:
 
 ## Step 3: Score Each README
 
-Rate each README 1-10 on these dimensions:
-
-| Dimension           | Weight | What to Look For                                      |
-| ------------------- | ------ | ----------------------------------------------------- |
-| Value Proposition   | 20%    | Problem and solution crystal clear in first paragraph |
-| Time to Joy (TTJ)   | 20%    | Commands to first working result (target: 2-3)        |
-| Visual Quality      | 15%    | GIFs, diagrams, code blocks, dark mode support        |
-| Structure           | 15%    | Logical flow, scannable, TOC if >200 lines            |
-| SEO Signals         | 10%    | Keywords in title, semantic headers, topics tagged    |
-| Badge Quality       | 10%    | Informative badges, 5-7 max, consistent style         |
-| Maintenance Signals | 10%    | Recent commits, active issues, working links          |
-
-### Quantitative Targets
-
-| Metric                   | Good            | Red Flag                  |
-| ------------------------ | --------------- | ------------------------- |
-| Flesch-Kincaid Grade     | 8-10            | >12 (too complex)         |
-| TTJ (commands to result) | 2-3             | >5                        |
-| Visual Density           | 1 per 300 words | >600 words without visual |
-| Badge Count              | 5-7             | >10 or 0                  |
-
-### The "Slop" Penalty
-
-**CRITICAL:** Scan the text for the "Delve Index" (Delve, Seamless, Tapestry, Unleash, Landscape).
-
-- **Action:** If _any_ appear in the Description/Intro, **DEDUCT 2 POINTS**.
-- _Rationale:_ We do not want to mimic popular-but-lazy documentation.
-
-### Score Interpretation
-
-| Score | Assessment                           |
-| ----- | ------------------------------------ |
-| 9-10  | Exemplary - study closely            |
-| 7-8   | High quality - good patterns         |
-| 5-6   | Average - selective borrowing        |
-| 3-4   | Below average - learn what not to do |
+Follow `scoring-rubric.md` from Step 1: rate each README 1-10 on its seven dimensions, apply its weights and its word check, and
+read the total with its "Score Interpretation".
 
 ---
 
@@ -146,7 +112,6 @@ For each high-scoring exemplar, extract:
 
 - Section order and naming conventions
 - Use of collapsible sections
-- Table of Contents style
 
 **Visuals:**
 
@@ -157,57 +122,28 @@ For each high-scoring exemplar, extract:
 **Writing Style:**
 
 - Tone (minimal, conversational, opinionated, reference)
-- Code example density
+- How examples are explained
 - Explanation depth
 
 ---
 
 ## Step 5: Badge Recommendations
 
-### Badge Categories by Signal
-
-| Category      | Signal                           | When to Use                           |
-| ------------- | -------------------------------- | ------------------------------------- |
-| Build Status  | "Code compiles and tests pass"   | Always                                |
-| Code Coverage | "Maintainers care about testing" | If coverage >60%                      |
-| Version       | "This is a releasable product"   | If published to registry              |
-| Social Proof  | "Crowd has vetted this"          | Only if numbers impress (5000+ stars) |
-| License       | "Legal to use in my project"     | Always                                |
-| Activity      | "Project is alive"               | Only if actively maintained           |
-
-### Badge Styles
-
-Pick ONE style across all badges:
-
-- `flat` - Modern, clean (most projects)
-- `flat-square` - Sharp edges (technical projects)
-- `for-the-badge` - Large, bold (hero sections only)
-
-### Recommended Badge Sets
-
-**Minimal (3-4):** Build Status, Version, License
-
-**Standard (5-6):** Build Status, Coverage, Version, Downloads, License
-
-**Comprehensive (7 max):** Build Status, Coverage, Quality, Version, Downloads, License, Last Commit
-
-### Badge Anti-Patterns
-
-- **Overload:** 15+ badges creating visual chaos
-- **Inconsistent styling:** Mix of flat, plastic, for-the-badge
-- **Vanity badges:** "Made with JavaScript" adds no value
-- **Stale badges:** Coverage showing 0% from broken CI
-- **Meaningless numbers:** Badging 3 stars, 12 downloads
+Follow `badge-ecosystem.md` from Step 1. Recommend a badge only if a fact in `1-facts.md` shows that what it says is true.
 
 ---
 
 ## Step 6: Section Recommendations
 
+Use the list for this project type in
+`${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/structural-templates.md`, under "Section Ordering by Project Type", which also
+has the rules for heading names, a table of contents and what to leave out:
+
 | Section         | When to Include                            |
 | --------------- | ------------------------------------------ |
-| Quick Start     | Always - first thing after hero            |
-| Installation    | Always - multiple methods if applicable    |
-| Usage/Examples  | Always - show, don't just tell             |
+| Quick Start     | If a short first run is possible           |
+| Installation    | If there is something to install           |
+| Usage/Examples  | If there is something to run or call       |
 | API Reference   | Libraries and frameworks                   |
 | Configuration   | If configurable                            |
 | Architecture    | Complex projects with multiple components  |
@@ -258,7 +194,7 @@ The body of `4-blueprint.md`, below its frontmatter.
 - [thing]: [where it was seen, and why it does not work]
 ```
 
-"None" is a valid badge list.
+If no badge qualifies, write "None" under Badges.
 
 ## After approval
 

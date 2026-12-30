@@ -39,7 +39,7 @@ You MUST vary sentence structure using these three specific patterns.
 
 - **Structure:** [Short Sentence stating Pain]. [Short Sentence stating Solution].
 - _Bad:_ "This library helps with JSON parsing issues."
-- _Good:_ "JSON logs are unreadable. Kinesis parses them instantly."
+- _Good:_ "JSON logs are unreadable. Kinesis prints them as a table."
 
 ### Pattern B: "The Hammer" (Fact + Evidence)
 
@@ -62,7 +62,8 @@ You MUST vary sentence structure using these three specific patterns.
 
 ## 3. Spelling Consistency
 
-Pick ONE and stick to it throughout:
+Follow the spelling of the project's existing docs, British or American. If there are none, or they are mixed, ask the author.
+Then use it throughout:
 
 | British    | American   |
 | ---------- | ---------- |
@@ -76,18 +77,19 @@ Pick ONE and stick to it throughout:
 ## 4. Formatting Rules
 
 - **No M-Dashes (—):** Use hyphens (-) or colons (:).
-- **No Wall of Text:** Max 4 sentences per paragraph.
-- **Visual Density:** Every 300 words MUST have a code block, diagram, or image
+- **No Wall of Text:** At most 4 sentences per paragraph.
+- **No "Problem" or "Solution" labels:** Never use "Problem", "The Problem", "Solution" or "The Solution" as a heading or a label.
+  Name what the section shows. The two-sentence hook (Pattern A) states a pain and its answer without labels, and is fine.
 
 ## 5. Quality Metrics
 
-| Metric                 | Target          | Action if Violated     |
-| ---------------------- | --------------- | ---------------------- |
-| Flesch-Kincaid         | Grade 8-10      | Simplify sentences     |
-| Time to Joy            | ≤3 commands     | Add Docker/Makefile    |
-| Visual density         | 1 per 300 words | Add code block/diagram |
-| Badge count            | 5-7             | Curate to essentials   |
-| Quick start visibility | < 30 seconds    | Move above the fold    |
+| Metric                 | Target       | Action if Violated  |
+| ---------------------- | ------------ | ------------------- |
+| Flesch-Kincaid         | Grade 8-10   | Simplify sentences  |
+| Time to Joy            | ≤3 commands  | Simplify the setup  |
+| Quick start visibility | < 30 seconds | Move it as early as [structural-templates.md](structural-templates.md) allows |
+
+Visuals: [visual-engineering.md](visual-engineering.md). Badges: [badge-ecosystem.md](../../think-tank/references/badge-ecosystem.md).
 
 ## 6. Humanisation Patterns
 
@@ -100,13 +102,13 @@ Write TO readers, not AT them. These patterns build trust and engagement.
 | **Human-first address**      | Use "you" directly, speak TO the reader            | "This helps you..." not "This system enables users to..." |
 | **Conversational warmth**    | Casual but professional, no corporate-speak        | "We love your creative voice!"                            |
 | **Action-oriented language** | Active verbs, direct commands                      | "Design", "Create", "Plan" not "The system will..."       |
-| **Empowering assumptions**   | Assume reader competence while providing structure | Tips not mandates                                         |
+| **Respectful assumptions**   | Assume reader competence while providing structure | Tips not mandates                                         |
 
 ### Confidence Framing
 
 | Pattern                        | Description                                   | Example                                         |
-| ------------------------------ | --------------------------------------------- | ----------------------------------------------- | ----------------- |
-| **Explicit confidence levels** | Use High/Med/Low ratings alongside claims     | `Claim: X                                       | Confidence: High` |
+| ------------------------------ | --------------------------------------------- | ----------------------------------------------- |
+| **Explicit confidence levels** | Use High/Med/Low ratings alongside claims     | `Claim: X (Confidence: High)`                   |
 | **Tiered urgency**             | Must/Should/Nice-to-Have classifications      | "Must Fix" > "Should Fix" > "Nice to Have"      |
 | **Assessment verdicts**        | End calculations with human-readable verdicts | "**Assessment**: Profitable"                    |
 | **Caveat callouts**            | Flag limitations with warning symbols         | `Warning: Use for directional comparison only.` |
@@ -124,48 +126,11 @@ Write TO readers, not AT them. These patterns build trust and engagement.
 
 | Weak                                | Strong                                     | Why                              |
 | ----------------------------------- | ------------------------------------------ | -------------------------------- |
-| "We achieved 2.4M reach"            | "We reached 2.4M people, 20% above target" | Context makes numbers meaningful |
-| "Fix disclosure"                    | "Add #ad to caption"                       | Specific beats vague             |
+| "Fix the config"                    | "Set `port` in `config.json`"              | Specific beats vague             |
 | "Users can optionally configure..." | "Configure your preferences in..."         | Direct address over passive      |
 | "The system enables..."             | "This helps you..."                        | Human over system                |
 | "Consider implementing..."          | "Implement..."                             | Commands over suggestions        |
 
-## 7. Reusable Phrase Templates
+## 7. When the project does not fit the reader
 
-Pre-tested phrases for common documentation needs.
-
-### Introductions
-
-- "This helps you [action] by [method] resulting in [outcome]."
-- "Bottom Line: [One-line verdict]"
-- "For every $1 spent, generated $[X] in return."
-
-### Transitions
-
-- "Detailed analysis available in appendix"
-- "Full documentation upon request"
-- "See also: [Related Topic]"
-
-### Metric Presentation
-
-- "We achieved [X], [Y%] above/below target, indicating [interpretation]"
-- "Our [X] outperformed the industry average of [Y], suggesting [conclusion]"
-- "For directional comparison, not absolute measurement"
-
-### Conclusions
-
-- "**Assessment**: [Verdict]"
-- "**Recommendation**: [Specific action]"
-- "Thank you for [partnership/reading]. Questions? [Contact method]"
-
-### Humanising Phrases
-
-- "We love your [positive attribute]! These are guidelines, not scripts."
-- "If this isn't for you, check out [alternative] instead."
-- "Don't hesitate to reach out with questions."
-
-### Warning/Caveat Phrases
-
-- "Use for directional comparison, not absolute measurement."
-- "Things that would [cause damage/break this]:"
-- "What NOT to do:"
+Say so, and name another tool: "If this isn't for you, check out [alternative] instead."

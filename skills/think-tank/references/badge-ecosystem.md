@@ -2,6 +2,11 @@
 
 Comprehensive guide to GitHub README badges, their sources, and psychological signals.
 
+## The rule
+
+**At most 7 badges, and no minimum.** Each one must say something that is true and useful to a reader who is deciding whether to
+use the project. No badges at all is a good answer.
+
 ## Badge Categories
 
 ### Build Status
@@ -12,7 +17,7 @@ Comprehensive guide to GitHub README badges, their sources, and psychological si
 | Build Passing | GitHub Actions | ![Build](https://img.shields.io/github/actions/workflow/status/user/repo/ci.yml) |
 | CI Status | CircleCI, Travis | ![CircleCI](https://img.shields.io/circleci/build/github/user/repo) |
 
-**When to use:** Always. This is table stakes for any serious project.
+**When to use:** If CI runs on the default branch and its result is public.
 
 ### Code Quality
 **Signal:** "The maintainers care about long-term stability and testing."
@@ -60,7 +65,7 @@ Comprehensive guide to GitHub README badges, their sources, and psychological si
 | GPL | Copyleft | Caution |
 | AGPL | Strong Copyleft | Often blocked |
 
-**When to use:** Always. Corporate developers filter by license first.
+**When to use:** If readers choose by license, and the project has a license file.
 
 ### Activity
 **Signal:** "This project is alive and will be supported."
@@ -101,15 +106,15 @@ https://img.shields.io/badge/[LABEL]-[MESSAGE]-[COLOR]?style=flat-square
 ```
 
 Examples:
-- `https://img.shields.io/badge/docs-passing-green`
+- `https://img.shields.io/badge/node-%3E%3D20-green`
 - `https://img.shields.io/badge/PRs-welcome-brightgreen`
-- `https://img.shields.io/badge/made%20with-love-red`
+- `https://img.shields.io/badge/platform-linux-blue`
 
 ## Badge Anti-Patterns
 
 ### Badge Overload
 **Problem:** 15+ badges creating visual chaos.
-**Fix:** Limit to 5-7 most important badges.
+**Fix:** Apply the rule at the top.
 
 ### Inconsistent Styling
 **Problem:** Mix of flat, plastic, for-the-badge styles.
@@ -126,23 +131,6 @@ Examples:
 ### Meaningless Numbers
 **Problem:** Badging 3 stars, 12 downloads.
 **Fix:** Only badge impressive numbers.
-
-## Recommended Badge Sets
-
-### Minimal (3-4 badges)
-```
-[Build Status] [Version] [License]
-```
-
-### Standard (5-6 badges)
-```
-[Build Status] [Coverage] [Version] [Downloads] [License]
-```
-
-### Comprehensive (7 badges max)
-```
-[Build Status] [Coverage] [Quality] [Version] [Downloads] [License] [Last Commit]
-```
 
 ## Badge Placement
 

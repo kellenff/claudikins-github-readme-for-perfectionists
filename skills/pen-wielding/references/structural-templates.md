@@ -16,9 +16,18 @@ Users progress through three cognitive stages:
 
 ---
 
+## Heading Names
+
+- **Navigation sections keep their standard names**: Installation, Usage, Configuration, Contributing, License. Readers and
+  search look for them.
+- **Feature sections get specific headings**: "Skips unchanged files", not "Features".
+
+---
+
 ## Section Ordering by Project Type
 
-Different project types have different friction points. Order sections accordingly.
+The project type decides the order, because each type has a different friction point. Leave out a section that has nothing
+sourced to say. A table of contents, when one is needed, goes after the features or introduction.
 
 ### CLI Tools (ripgrep, fzf, bat)
 
@@ -26,20 +35,19 @@ Different project types have different friction points. Order sections according
 
 1. Hero (Identity + Visual Preview)
 2. Features/Highlights
-3. Table of Contents
-4. **Installation** (multiple OS methods)
-5. Usage/Key Bindings
-6. Configuration
-7. Integration (Vim, Shell, other tools)
-8. Benchmarks
-9. Contributing
-10. License
+3. **Installation** (multiple OS methods)
+4. Usage/Key Bindings
+5. Configuration
+6. Integration (Vim, Shell, other tools)
+7. Benchmarks
+8. Contributing
+9. License
 
 ### Libraries (zod, TanStack Query)
 
 **Primary friction:** Understanding the paradigm (install is trivial)
 
-1. Hero (Identity + Badges)
+1. Hero (Identity, and badges if any)
 2. Introduction/Philosophy
 3. Features
 4. Installation
@@ -53,7 +61,7 @@ Different project types have different friction points. Order sections according
 
 **Primary friction:** Proving scalability and ecosystem
 
-1. Hero (Identity + Badges)
+1. Hero (Identity, and badges if any)
 2. **Quick Start / Scaffold**
 3. Core Features
 4. Benchmarks
@@ -67,7 +75,7 @@ Different project types have different friction points. Order sections according
 
 ## 1. Hero Section
 
-The top 600px (above the fold) must contain: Identity, Trust, Value, Navigation.
+The top 600px (above the fold) must contain Identity and Value.
 
 ### Standard Template
 
@@ -88,16 +96,10 @@ The top 600px (above the fold) must contain: Identity, Trust, Value, Navigation.
 > One sentence value proposition that filters your audience
 ```
 
-### Badge Hierarchy
+### Badges
 
-Order badges by what users verify first:
-
-| Priority | Category           | Signal                                   |
-| -------- | ------------------ | ---------------------------------------- |
-| 1        | Operational Status | "Safe to use" (Build, Coverage, Version) |
-| 2        | Social Proof       | "Others trust this" (Downloads, Stars)   |
-| 3        | Communication      | "Support available" (Discord, Twitter)   |
-| 4        | Metadata           | "Legal compliance" (License, Code Style) |
+Which badges, and how many: [badge-ecosystem.md](../../think-tank/references/badge-ecosystem.md). Put status first, then
+version, then license.
 
 ### Value Proposition Examples
 
@@ -105,7 +107,7 @@ Order badges by what users verify first:
 
 - "TypeScript-first schema validation with static type inference"
 - "A cat(1) clone with syntax highlighting and Git integration"
-- "Like grep, but faster and respects .gitignore"
+- "Like grep, but skips files listed in .gitignore"
 
 **Ineffective (says nothing):**
 
@@ -135,14 +137,12 @@ Anchor to known tools, then differentiate:
 
 [Project] does X for Y. Instead of [tedious manual approach], you [simple action] and get [result].
 
-**Key Features:**
-
 - [Feature 1]: [Benefit]
 - [Feature 2]: [Benefit]
 - [Feature 3]: [Benefit]
 ```
 
-**Pattern:** Show value through contrast, not "Problem/Solution" headers.
+**Pattern:** Show value through contrast. For "Problem" and "Solution" labels, see section 4 of [style-guide.md](style-guide.md).
 
 ### The "Code-First" Pattern
 
@@ -162,7 +162,7 @@ age: schema.number().positive(),
 type User = schema.infer<typeof User>;
 \`\`\`
 
-Zero dependencies. 2kb gzipped. Full TypeScript support.
+[Two or three sourced facts, such as the number of dependencies]
 ```
 
 ---
@@ -171,11 +171,7 @@ Zero dependencies. 2kb gzipped. Full TypeScript support.
 
 ### When to Include
 
-| README Length  | TOC Required |
-| -------------- | ------------ |
-| < 500 words    | No           |
-| 500-1000 words | Optional     |
-| > 1000 words   | Yes          |
+Only when the README has more than 200 lines.
 
 ### Template
 
@@ -272,8 +268,8 @@ Open http://localhost:3000 to see your app.
 
 Every code example must:
 
-1. Work when copy-pasted (no `...` or `[your-thing-here]`)
-2. Show expected output
+1. Work when copy-pasted (no `...` or `[your-thing-here]`, except a secret, marked with a comment)
+2. Show its real output, if it was run
 3. Use realistic values, not `foo` and `bar`
 
 ```markdown
@@ -521,15 +517,12 @@ For major version upgrades:
 ### Before/After
 
 \`\`\`diff
-
 - import { oldThing } from 'project';
-
-* import { newThing } from 'project';
++ import { newThing } from 'project';
 
 - oldThing.doStuff();
-
-* newThing.doStuff({ modern: true });
-  \`\`\`
++ newThing.doStuff({ modern: true });
+\`\`\`
 ```
 
 ---
@@ -543,10 +536,10 @@ For positioning against alternatives:
 
 | Feature     | This Tool | Alternative A | Alternative B |
 | ----------- | --------- | ------------- | ------------- |
-| Speed       | 50ms      | 200ms         | 150ms         |
-| Bundle size | 2kb       | 15kb          | 8kb           |
-| TypeScript  | Native    | Partial       | Yes           |
-| Zero deps   | Yes       | No            | No            |
+| Speed       | [sourced] | [sourced]     | [sourced]     |
+| Bundle size | [sourced] | [sourced]     | [sourced]     |
+| TypeScript  | [sourced] | [sourced]     | [sourced]     |
+| Dependencies | [sourced] | [sourced]    | [sourced]     |
 
 _Benchmarks run on [environment]. See `benchmarks/` for methodology._
 ```
@@ -591,120 +584,7 @@ Every image must have descriptive alt text:
 
 ---
 
-## Quick Reference
-
-| Position | CLI Tool       | Library         | Framework     |
-| -------- | -------------- | --------------- | ------------- |
-| 1        | Hero + Preview | Hero            | Hero          |
-| 2        | Features       | Features        | Quick Start   |
-| 3        | TOC            | Install         | Features      |
-| 4        | **Install**    | **Basic Usage** | Benchmarks    |
-| 5        | Usage          | Advanced        | **Ecosystem** |
-| 6        | Config         | Ecosystem       | Docs          |
-| 7        | Integration    | Contributing    | Team          |
-| 8        | Benchmarks     | License         | License       |
-
-**Bold** = Primary section for that project type.
-
----
-
-## 15. Results & Metrics Tables
-
-Templates for presenting quantitative data with context.
-
-### Results Table
-
-For presenting metrics with targets and benchmarks:
-
-```markdown
-| Metric   | Result  | Target   | vs. Target | vs. Benchmark | Status |
-| -------- | ------- | -------- | ---------- | ------------- | ------ |
-| [Metric] | [Value] | [Target] | [+/-X%]    | [+/-X%]       | ✓/✗    |
-```
-
-**Example:**
-
-| Metric    | Result | Target | vs. Target | vs. Benchmark | Status |
-| --------- | ------ | ------ | ---------- | ------------- | ------ |
-| Build     | 180ms  | 200ms  | -10%       | -40%          | ✓      |
-| Bundle    | 12kb   | 15kb   | -20%       | -60%          | ✓      |
-| Test Time | 4.2s   | 5s     | -16%       | N/A           | ✓      |
-
-### Learnings Table
-
-For documenting insights with evidence:
-
-```markdown
-| Learning          | Evidence             | Implication           |
-| ----------------- | -------------------- | --------------------- |
-| [What we learned] | [Data supporting it] | [What to do about it] |
-```
-
-**Example:**
-
-| Learning                  | Evidence                   | Implication            |
-| ------------------------- | -------------------------- | ---------------------- |
-| Users skip long installs  | 60% bounce at step 3       | Add Docker one-liner   |
-| Config errors are common  | 40% of issues              | Add validation + hints |
-| API docs get most traffic | 3x pageviews vs quickstart | Prioritise API section |
-
-### Executive Summary Block
-
-For leading with conclusions:
-
-```markdown
-## Summary
-
-**Bottom Line**: [One-line verdict]
-
-| Metric | Result | Status |
-| ------ | ------ | ------ |
-
-**Key Takeaway**: [Most important insight]
-**Recommendation**: [Clear next action]
-```
-
----
-
-## 16. Risk & Timeline Tables
-
-Templates for planning and tracking.
-
-### Risk Table
-
-```markdown
-| Risk | Likelihood | Impact | Mitigation |
-| ---- | ---------- | ------ | ---------- |
-```
-
-**Example:**
-
-| Risk             | Likelihood | Impact | Mitigation               |
-| ---------------- | ---------- | ------ | ------------------------ |
-| Breaking changes | Medium     | High   | Semantic versioning      |
-| Dependency CVE   | Low        | High   | Dependabot alerts        |
-| Scope creep      | High       | Medium | Strict PR review process |
-
-### Timeline Table
-
-```markdown
-| Step | When | Action | Owner | Notes |
-| ---- | ---- | ------ | ----- | ----- |
-```
-
-### Feature-Benefit-HowTo Table
-
-For feature documentation:
-
-```markdown
-| Feature | Benefit          | How to Show         |
-| ------- | ---------------- | ------------------- |
-| [Name]  | [Why user cares] | [Code/demo example] |
-```
-
----
-
-## 17. Do/Don't Patterns
+## 15. Do/Don't Patterns
 
 Parallel structure for best practices.
 
