@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+### Changed
+
+- `thorough-review` plugin version is now 0.3.0
+- `thorough-review` artifact critiques always use one critic. Large or forced-tier artifacts get a stronger row (`COMPLEX`, or `REASONING` when forced) instead of a two-member committee, and critique files no longer carry `mode` or `## Divergence`
+
+## [1.2.2] - 2026-12-29
+
+### Changed
+
+- `thorough-review` plugin version is now 0.2.0, so installed copies pick up the changes made since 0.1.0
+
+### Fixed
+
+- Scenario 64 and the README no longer say a `SIMPLE` run on code by an author other than Claude is `single-family` when another family is usable
+
+## [1.2.1] - 2026-12-29
+
+### Fixed
+
+- `thorough-review`: a `SIMPLE` run on code by an author other than Claude adds a second code pass by another family when one is usable, so the author's family no longer reviews alone
+
 ## [1.2.0] - 2026-12-29
 
 ### Added
