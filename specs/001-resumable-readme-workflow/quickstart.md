@@ -68,6 +68,7 @@ On a small project with `claude --plugin-dir .`:
 | 3 | With phases 1 and 2 both stale, refresh from phase 2, and make a new commit before its draft is saved | `declined-commits` has the commit from the warning, not the new one; phase 1 is warned about at the new one |
 | 4 | Quit phase 5 at the question about commands, then resume and ask for approval | evidence, omitted claims, earlier answers and exemptions are all listed |
 | 5 | With phase 5 approved, re-run it without Node.js and decline | `5-record.md` is unchanged |
+| 4 | On a case-sensitive file system, run phase 5 and approve in a project with `readme.md` | the project still has only `readme.md`, with the new text |
 | 2 | Run a phase and refuse the read of its guide file | it names the file and stops |
 | 4 | Decline when `deep-dive` asks about prompt history | the question names `~/.claude/history.jsonl`; the transcript shows no read or search of it |
 | 4 | Agree instead | `1-facts.md` has themes from this project only, and no quoted prompt |

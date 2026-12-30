@@ -174,6 +174,11 @@ run, the private findings files, and `declined-commits`.
 
 ## Starting a phase 5 run
 
+**The name of the README.** `README.md` in this file means the project's root README under the name that it already has, in any
+letter case, such as `readme.md`. Look the name up in a listing of `<project>`, because some file systems hide the
+difference. If there are two, `README.md` is the one. Use that name for the baseline, every comparison and publishing, and
+tell the author the real name. Use `README.md` itself only when there is none.
+
 This applies to a run, not to a resumed draft. If `README.baseline.new.md` or `README.baseline.absent` exists, an
 earlier run stopped before saving: keep it, so that edits made since then are still detected. If it cannot be read, name it,
 show the error and stop before drafting. If neither exists, copy

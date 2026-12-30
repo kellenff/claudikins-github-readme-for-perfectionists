@@ -29,6 +29,8 @@ One file, `skills/grfp/references/privacy.md`, linked by every skill and stated 
   one. The phase 2 audit reports it.
 - No skill ever opens or repeats a `private-findings` file, in any phase, even when the audit fails. The one exception is
   the count command in `crystal-ball`, which prints only digits.
+- Open each file in `.grfp/` by its own name. Never use a wildcard or a folder search there, such as `.grfp/*.md`, because it
+  would also open the private files. Listing the file names is fine.
 - After `crystal-ball`, never open or repeat `private-roadmap.md`, from any source.
 - If a security flaw is noticed outside the audit, do not describe it. Leave it to the audit.
 - Searches and URLs may contain only public project facts. Never private findings, unmarked items, or

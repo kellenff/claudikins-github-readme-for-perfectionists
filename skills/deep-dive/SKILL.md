@@ -11,7 +11,8 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 **Goal:** Establish the ground truth of the codebase (what IS) before imagining what could be.
 
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
-and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
+and hands over. Then read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md` and follow it throughout. If the read of any guide file is refused,
+name that file and stop. Never continue without its rules.
 
 Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
 else until the author answers.
@@ -23,7 +24,7 @@ else until the author answers.
 2. **Scout Structure**: List files/dirs to understand layout (`bin`, `src`, `dist`, `docs`).
 3. **Identify Configuration**: Read dependency files (`package.json`, `Cargo.toml`, `pyproject.toml`).
 4. **Extract Entry Points**: Find main exports, CLI commands, API routes.
-5. **Context Extraction**: Scan chat history for user struggles/intent (if available).
+5. **Prompt History**: Ask before reading it, as "Prompt history" below says. Then stop and wait for the answer.
 6. **Save**: Write `<project>/.grfp/1-facts.md` as a new draft, with the output template in the checklist file.
 7. **Ask**: Show the facts, with the missing information first, and ask: "Are these facts right?" Then stop and wait.
 
@@ -37,36 +38,16 @@ else until the author answers.
   - **Low:** guessed from structure
 - If something cannot be found, list it as missing. Do not guess it.
 
-## 6. Chat History Context
+## Prompt history
 
-**Source:** `~/.claude/history.jsonl`
+The author's earlier prompts can show what users of the project struggle with. They are private, so this is opt-in.
 
-Filter entries where `project` matches the current project path.
+Ask: "May I read `~/.claude/history.jsonl` for this project? It holds your earlier Claude Code prompts. I would save only
+general themes from it, never a quote." Before a clear yes, do not open, search or list that file.
 
-### Pattern Extraction
-
-**Repeated questions (knowledge gaps):**
-- "How do I..." patterns
-- "Why isn't..." patterns
-- "What's the difference between..." patterns
-
-**Problem categories:**
-- Configuration/Setup
-- Debugging/Errors
-- Feature implementation
-- Performance
-- Testing
-- Deployment
-
-### README Implications
-
-| Pattern Found | README Implication |
-|---------------|-------------------|
-| Repeated config questions | Detailed configuration section |
-| Debugging struggles | Troubleshooting section |
-| "How do I test" questions | Testing section with examples |
-| Performance questions | Performance section |
-| Deployment questions | Deployment guides |
+- **If the author agrees:** use only entries whose `project` is `<project>`. Work through "User Context" in the checklist, and
+  save themes in your own words, such as "configuration was a repeated problem". Never save or repeat a prompt.
+- **If the author declines:** go on without it, and record nothing about it in the facts, not even that they declined.
 
 ## After approval
 

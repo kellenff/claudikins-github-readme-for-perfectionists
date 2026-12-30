@@ -83,7 +83,6 @@
 ### Heavy Lifters (Top 5-7)
 
 - [ ] List the critical runtime dependencies
-- [ ] Note any with security implications
 - [ ] Note any that require special setup
 
 ### Dev Dependencies of Note
@@ -203,11 +202,11 @@
 
 ---
 
-## 8. User Context (from Chat History)
+## 8. User Context (from prompt history)
 
-### If `~/.claude/history.jsonl` exists:
+### Only if the author agreed to the question in `deep-dive`:
 
-- [ ] Grep for project path
+- [ ] Read only the entries for this project
 - [ ] Look for "How do I..." patterns (knowledge gaps)
 - [ ] Look for "Error..." patterns (common pitfalls)
 - [ ] Look for "Why..." patterns (architectural decisions)
@@ -228,7 +227,8 @@
 ## Output template
 
 The body of `1-facts.md`, below its frontmatter. End every fact with its source and confidence, for example
-`(package.json:12, high)`. Write "none found" for an empty section instead of removing it.
+`(package.json:12, high)`. Write "none found" for an empty section instead of removing it,
+except for "User Context".
 
 ```markdown
 # Facts
@@ -269,8 +269,10 @@ The body of `1-facts.md`, below its frontmatter. End every fact with its source 
 
 ## User Context
 
-- **Common Struggles:** [from chat history]
-- **Decisions Made:** [key decisions]
+[Only if the author agreed to the use of prompt history. Otherwise leave out this section.]
+
+- **Common Struggles:** [themes in your own words, never a quote]
+- **Decisions Made:** [themes]
 
 ## Missing Information
 

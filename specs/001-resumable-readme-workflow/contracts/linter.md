@@ -48,7 +48,8 @@ edit.
 | no findings, bad JSON, unreadable file, internal failure, Node.js below 20 | none |
 
 `<root>` is `CLAUDE_PROJECT_DIR`, or the event's `cwd` if unset. Compare real paths, so that `/tmp` and
-`/private/tmp` match. A nested `README.md` does not match.
+`/private/tmp` match. A nested `README.md` does not match. `<root>/README.md` means the root README under the name it has on
+disk, in any letter case, such as `readme.md`. If there are two, `README.md` is the one.
 
 The record is `draft` while `README.md` is being published and `approved` afterwards, so the check covers
 that write and then stays silent for the rest of the session. The draft file is always checked.

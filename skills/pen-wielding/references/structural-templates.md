@@ -555,7 +555,8 @@ _Benchmarks run on [environment]. See `benchmarks/` for methodology._
 
 - Include methodology or link to benchmarks
 - Be honest about weaknesses
-- Use measurable metrics, not subjective claims
+- Compare only what a saved source supports
+- Leave out the speed and bundle-size rows unless both this tool's number and the alternative's are sourced
 
 ---
 

@@ -137,7 +137,7 @@ export API_KEY=YOUR_API_KEY
 | Don't                | Why                       | Do Instead                       |
 | -------------------- | ------------------------- | -------------------------------- |
 | Assuming user needs  | Often wrong               | Validate with research           |
-| Skipping testing     | Instructions may not work | Run the code yourself            |
+| Skipping testing     | Instructions may not work | Run the code, with the author's permission |
 | Generic descriptions | Don't resonate            | Specific, concrete examples      |
 | Ignoring failures    | Misses learning           | Analyse both success and failure |
 

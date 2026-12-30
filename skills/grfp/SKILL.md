@@ -21,7 +21,8 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 
 ## Every time this skill runs
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. If the read is refused, name that file and stop.
+1. Read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md` and `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md`. If a read is refused, name that
+   file and stop.
 2. Handle the argument as its section "Arguments to `grfp`" says. `--status` ends here.
 3. Read the saved results from disk, even if this conversation already mentions them.
 4. Do the check in its section "Commit warning". If it asks something, stop and wait for the answer. If the author

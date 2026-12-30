@@ -13,3 +13,6 @@ Thumbs.db
 
 # Dev only - keep local
 docs/plans/
+
+# Eval reports
+evals/results/

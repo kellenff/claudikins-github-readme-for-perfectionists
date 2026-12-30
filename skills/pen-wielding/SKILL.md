@@ -11,10 +11,23 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 **Goal:** Write a production-ready GitHub README that feels authentically human.
 
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
-and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
+and hands over. Then read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md` and follow it throughout. If the read of any guide file is refused,
+name that file and stop. Never continue without its rules.
 
 Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
 else until the author answers.
+
+## The evidence rule
+
+**Every number, benchmark, compatibility claim and comparison in the README traces to a saved entry** that cites a file and
+line, command output, a web address or the author's own statement. The entry is in one of the four approved results or under
+*Evidence* in `5-record.md`. Without a source, ask the author or leave the claim out. Never estimate, round up or fill in a
+plausible value, and never add "fast", "small" or "popular" as a substitute.
+
+- A source found or given while writing goes under *Evidence* in `5-record.md`. The approved results of other phases never
+  change here. A figure from the author is saved with "author" as its source.
+- A claim that is left out goes under *Omitted claims*, with the source it would need.
+- Example output counts as a claim: show only real output.
 
 The draft is `<project>/.grfp/README.draft.md`, and its record is `<project>/.grfp/5-record.md`. A waiting draft that is
 resumed skips steps 3 and 4. State rules are in `state.md`, under the section named in each step.
@@ -29,7 +42,7 @@ not agree, stop without writing anything.
 
 ### 2. Load the guides
 
-Read all four, also for a resumed draft:
+Read the evidence rule above again, and all four guides, also for a resumed draft:
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/style-guide.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/structural-templates.md`
@@ -48,19 +61,34 @@ Save the draft and its record with all the steps under "Saving a new draft", inc
 
 ### 5. Compare the exemptions
 
-Added in work item 4.
+Exemptions are the comments `<!-- grfp-allow: word -->`, which permits a word in the whole file, and
+`<!-- grfp-lint-disable -->` with `<!-- grfp-lint-enable -->`, which switch checking off for a region.
+
+Find them all in the draft, and compare them with *Exemptions* in `5-record.md`. Ask the author about each one that is not
+recorded there. If they agree, record it. If they decline, remove the comment. Never add an exemption yourself: change the
+text instead. If a word or region really needs one, ask first, and record the answer before adding it.
 
 ### 6. Check the draft
 
-Added in work item 4.
+Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/grfp-lint.mjs" "<project>/.grfp/README.draft.md"`. Fix every error in the text, and run it again,
+until it exits 0. Consider each warning, but it does not block approval. Then set `checked` as "Check status of the draft"
+says.
+
+If the author agreed to go on without the checker, leave out only this run, and set `checked: no-agreed`.
 
 ### 7. Ask about the commands
 
-Added in work item 4.
+List every command that `5-record.md` marks `not-asked`, say what each one would do and change, and ask which may run. Then
+stop and wait. Run only those the author allows, in a way that leaves the project's files unchanged where possible.
+
+- Save each result in *Commands* before going on: `passed`, or `failed` with the error. Mark a declined command `not-run`.
+- If a command failed, correct it and, with permission, run it again. Otherwise remove it from the draft, unless the author
+  chooses to keep it: then it is `failed-kept`.
+- If its output is shown in the README, use the real output, and save it under *Evidence*.
 
 ### 8. Repeat after a change
 
-Added in work item 4.
+If the draft changed since the last check, do steps 5 and 6 again, then step 7 for any new command.
 
 ### 9. Ask for approval
 
@@ -97,9 +125,8 @@ finished, that the draft is still saved, and whether `README.md` was changed.
 
 #### Crystal Ball Verification
 
-- [ ] Roadmap section included (if opportunities identified)
-- [ ] Future features mentioned align with crystal-ball analysis
-- [ ] Technical debt items acknowledged where relevant
+- [ ] Roadmap and future features come only from the approved `2-roadmap.md`. With no items there, there is no roadmap section
+- [ ] Technical debt is mentioned only if it is an item there
 - [ ] Version/maturity signals match project state
 
 #### Brain-Jam Verification

@@ -14,7 +14,7 @@ You are strictly FORBIDDEN from using these tokens. If the LLM predicts them, st
 | **Tapestry**     | "I am writing creative fiction." | Network, Stack, System, Graph       |
 | **Seamless**     | "I am lying about complexity."   | Compatible, Integrated, Automated   |
 | **Unleash**      | "I am a marketing bot."          | Execute, Run, Enable, Start         |
-| **Elevate**      | "Corporate padding."             | Improve, Optimize (must add metric) |
+| **Elevate**      | "Corporate padding."             | Improve, Optimize                   |
 | **Landscape**    | "Zero information density."      | _Delete the sentence_               |
 | **Testament**    | "Grandeur unearned."             | Proof, Demonstration, Example       |
 | **Foster**       | "HR Handbook."                   | Encourage, Allow, Enable            |
@@ -38,13 +38,16 @@ You MUST vary sentence structure using these three specific patterns.
 - _Bad:_ "This library helps with JSON parsing issues."
 - _Good:_ "JSON logs are unreadable. Kinesis parses them instantly."
 
-### Pattern B: "The Hammer" (Fact + Metric)
+### Pattern B: "The Hammer" (Fact + Evidence)
 
 **Use in:** Features, Performance.
 
-- **Structure:** [Subject] + [Verb] + [Object] + [Metric]. (No adjectives).
+- **Structure:** [Subject] + [Verb] + [Object] + [Evidence]. (No adjectives).
+- **Evidence** is a detail the reader can check: a name, a behavior or a limit from a saved source. Use a metric only when one
+  is sourced.
 - _Bad:_ "The system is designed to be incredibly fast."
-- _Good:_ "Builds finish in under 200ms."
+- _Good:_ "Unchanged files are skipped, using the hashes in `.cache/manifest.json`."
+- _Good, with a sourced metric:_ "Builds finish in under 200ms."
 
 ### Pattern C: "The Trust Builder" (Constraint + Fallback)
 

@@ -11,7 +11,8 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 **Goal:** Find an angle that survives a skeptic, and the voice that carries it.
 
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
-and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
+and hands over. Then read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md` and follow it throughout. If the read of any guide file is refused,
+name that file and stop. Never continue without its rules.
 
 Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
 else until the author answers.

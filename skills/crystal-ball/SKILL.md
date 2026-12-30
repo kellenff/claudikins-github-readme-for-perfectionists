@@ -11,7 +11,8 @@ Plugin root: ${CLAUDE_PLUGIN_ROOT}
 **Goal:** Identify what the codebase **COULD BE**, not what it IS.
 
 Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
-and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
+and hands over. Then read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md` and follow it throughout. If the read of any guide file is refused,
+name that file and stop. Never continue without its rules.
 
 Then do its section "Starting a phase", alone and before any step below. If that ends in a question or a stop, do nothing
 else until the author answers.
@@ -60,14 +61,26 @@ Detect:
 - TODO/FIXME comments (extract and list)
 - Inconsistent patterns (mixed async styles, naming conventions)
 
-### 4. Security Hardening
+### 4. Private security audit
 
-Identify:
-- Missing input validation on public endpoints/CLI args
-- Hardcoded secrets (API keys, passwords in code)
-- Unsafe dependencies (check for known vulnerabilities)
-- Missing rate limiting on public endpoints
-- SQL injection or XSS vulnerabilities
+An agent does this, so that no finding enters this conversation. Do not look for security problems yourself.
+
+1. Create `<project>/.grfp/` and its `.gitignore` as "Saving a new draft" in `state.md` says, if they do not exist. Delete any
+   `private-findings.new.md` left over in it.
+2. Start the agent `claudikins-grfp:security-auditor` with only the absolute project path in its prompt, and wait for it.
+3. Read the number of findings with exactly this command:
+
+   ```bash
+   sed -n '1s/^findings: \([0-9][0-9]*\)$/\1/p' "<project>/.grfp/private-findings.new.md"
+   ```
+
+   The audit succeeded only if this prints a number and the agent's reply is exactly `AUDIT DONE`. Then rename the file to
+   `private-findings.md`, and tell the author only how many findings there are and where to read them.
+4. Otherwise say that the audit failed, give no count, and offer to try again. Do not open the file to find out why. If an
+   older `private-findings.md` exists, leave it and say that it is from an earlier run. Then stop and wait.
+
+   If the author does not want to try again, say that no new audit was completed, and ask whether to go on without one.
+   Continue only if they agree. Otherwise stop without saving a draft.
 
 ### 5. Technical Debt
 
