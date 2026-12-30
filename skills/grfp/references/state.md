@@ -142,6 +142,7 @@ If this is interrupted, the same phase runs again. At worst that repeats work; s
 The Write tool rejects an existing file that was not read in this session, or that changed since. So read an existing file
 with the Read tool just before Write replaces it.
 
+Where this file gives steps an order, start each step only after the one before it succeeded, never in the same message.
 If a write, copy, delete or move in `.grfp/` fails, at any time, stop there. Name the file, show the error, and say what was
 not saved. Do not ask for approval, report success or go on to another phase.
 
@@ -209,7 +210,8 @@ showing anything. The answer covers every revision until the skill ends. An olde
 - Each gate question is the approval. Do not ask a second one.
 - An `outdated` or damaged result is never offered for approval.
 - **Phase 2 is approved in two writes, in this order.** Never just change `status` in place:
-  1. Write every item not marked public to `private-roadmap.md`, replacing the file. Write it even if it is empty.
+  1. Replace `private-roadmap.md` with every item of this draft that is not marked public. Items from an older run do not
+     stay in it. If all are public, write the file with no items.
   2. Write `2-roadmap.md` once, with only the public items, each marked `Public: yes`, and `status: approved`.
 
   If this stops after the first write, `2-roadmap.md` is still a complete draft and is shown again. An approved
