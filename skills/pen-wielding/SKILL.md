@@ -1,41 +1,120 @@
 ---
 name: pen-wielding
-description: "Use when writing the final README after all phases complete. Synthesises outputs from deep-dive, crystal-ball, brain-jam, and think-tank. Applies Anti-Slop style guide."
+description: "Phase 5 of GRFP: writes the README from the approved results and publishes it. Use only when `grfp` or the user calls it by name."
 ---
+
+Project root: ${CLAUDE_PROJECT_DIR}
+Plugin root: ${CLAUDE_PLUGIN_ROOT}
 
 # Pen-Wielding Protocol
 
 **Goal:** Write a production-ready GitHub README that feels authentically human.
 
-## Step 1: Ingest Context
+Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
+and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
 
-Read the outputs from the preparatory skills:
+The draft is `<project>/.grfp/README.draft.md`, and its record is `<project>/.grfp/5-record.md`. A waiting draft that is
+resumed skips steps 3 and 4. State rules are in `state.md`, under the section named in each step.
 
-1. **Facts:** `deep-dive` report (Stack, friction points, install complexity)
-2. **Future:** `crystal-ball` analysis (Roadmap table, technical debt)
-3. **Voice:** `brain-jam` decision (The chosen angle: Deep Tech vs Pragmatic)
-4. **Plan:** `think-tank` findings (Selected badges, sections, and visual strategy)
+## Steps
 
-**Do not proceed until all four reports are available.**
+### 1. Check that the style checker can run
 
----
+It needs Node.js 20 or later (`node --version`) and the file `${CLAUDE_PLUGIN_ROOT}/scripts/grfp-lint.mjs`. If either is
+missing, say which one, and ask whether to go on with a draft that is not checked. Then stop and wait. If the author does
+not agree, stop without writing anything.
 
-## Step 2: Load Standards
+### 2. Load the guides
 
-Read the governance files to establish the form:
+Read all four, also for a resumed draft:
 
-1. `references/style-guide.md` (Anti-Slop rules, Banned Words, Humanisation Patterns, Reusable Phrases)
-2. `references/structural-templates.md` (Section templates, Results/Metrics tables, Do/Don't patterns)
-3. `references/visual-engineering.md` (Density rules, diagrams, ASCII visualisations)
-4. `references/anti-patterns.md` (Final checklist, Writing/Research anti-patterns)
+- `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/style-guide.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/structural-templates.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/visual-engineering.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/pen-wielding/references/anti-patterns.md`
 
-**Note:** The reference files include patterns integrated from the influencer-skills-synthesis research (archived at `../grfp/reference/influencer-skills-synthesis.md`).
+### 3. Start the run and draft
 
----
+Save the baseline as "Starting a phase 5 run" says. Read the approved `1-facts.md`, `2-roadmap.md`, `3-angle.md` and
+`4-blueprint.md` in `<project>/.grfp/`, and draft the README from them. Leave out any claim that has no source in them,
+and note it for *Omitted claims*.
 
-## Step 3: Writing Rules (Always Enforced)
+### 4. Save the draft
 
-### Style
+Save the draft and its record with all the steps under "Saving a new draft", including the ones for phase 5.
+
+### 5. Compare the exemptions
+
+Added in work item 4.
+
+### 6. Check the draft
+
+Added in work item 4.
+
+### 7. Ask about the commands
+
+Added in work item 4.
+
+### 8. Repeat after a change
+
+Added in work item 4.
+
+### 9. Ask for approval
+
+First make sure that `checked` describes the current text, as "Check status of the draft" says. Then show the draft, and list
+from `5-record.md`:
+
+- the check result. If `checked` is `no-agreed`, say clearly that the draft was **not checked**
+- exemptions
+- commands that were not run, and failed commands that were kept
+- omitted claims, with the source each one needs, so that the author can supply it
+
+Ask: "Publish this draft?" Then stop and wait. Treat a request for changes as "Saving a new draft" says for a revision, and
+ask again.
+
+### 10. Publish
+
+Follow "Publishing (phase 5)". Never commit. Then show the lists from step 9 again as the final summary, including
+**not checked** where it applies, and say that `README.md` is written but not committed.
+
+## Checks against saved results
+
+**Before finalising, cross-check against each preparatory step:**
+
+#### Deep Dive Verification
+
+- [ ] Tech stack mentioned matches deep-dive findings
+- [ ] Prerequisites include all system dependencies identified
+- [ ] Entry points documented match identified entry points
+- [ ] Installation steps work for the detected ecosystem
+
+#### Crystal Ball Verification
+
+- [ ] Roadmap section included (if opportunities identified)
+- [ ] Future features mentioned align with crystal-ball analysis
+- [ ] Technical debt items acknowledged where relevant
+- [ ] Version/maturity signals match project state
+
+#### Brain-Jam Verification
+
+- [ ] Tone matches the chosen angle (Deep Tech vs Pragmatic vs etc.)
+- [ ] Voice is consistent throughout
+- [ ] Marketing angle applied to hero section and description
+- [ ] Target audience language used appropriately
+
+#### Think-Tank Verification
+
+- [ ] Badge selection matches think-tank recommendations
+- [ ] Section order follows the researched blueprint
+- [ ] Visual strategy implemented as planned
+- [ ] Patterns borrowed from exemplars applied correctly
+- [ ] Anti-patterns from research avoided
+
+## Old writing rules (removed in work item 6)
+
+### Writing Rules (Always Enforced)
+
+#### Style
 
 - Clear and concise, active voice
 - Important information first
@@ -43,7 +122,7 @@ Read the governance files to establish the form:
 - Technical only - no marketing fluff
 - No paragraph > 4 sentences
 
-### The "Anti-Slop" Filter
+#### The "Anti-Slop" Filter
 
 - **Check every sentence** against the Banned Words list (No "Delve", "Seamless", "Unleash")
 - **Never use "The Problem / The Solution" framing** - it's lazy and cliched
@@ -52,7 +131,7 @@ Read the governance files to establish the form:
   - Use **"The Hammer"** (Pattern B) in the _Features_ list
   - Use **"The Trust Builder"** (Pattern C) in _Usage/Configuration_
 
-### Spelling Consistency
+#### Spelling Consistency
 
 Pick one and stick to it:
 
@@ -61,11 +140,11 @@ Pick one and stick to it:
 
 ---
 
-## Step 4: Section Templates
+### Section Templates
 
 Write sections in this order:
 
-### 1. Hero Section
+#### 1. Hero Section
 
 ```markdown
 <p align="center"><img src="banner.png" alt="Project Name" width="600"></p>
@@ -79,7 +158,7 @@ Write sections in this order:
 > One sentence value proposition (what it does, why you'd use it)
 ```
 
-### 2. Description
+#### 2. Description
 
 ```markdown
 ## What is [Project]?
@@ -92,7 +171,7 @@ Write sections in this order:
 - [Feature 2]: [Benefit]
 ```
 
-### 3. Installation
+#### 3. Installation
 
 ```markdown
 ## Installation
@@ -114,7 +193,7 @@ docker run -it project-name
 \`\`\`
 ```
 
-### 4. Quick Start
+#### 4. Quick Start
 
 ```markdown
 ## Quick Start
@@ -130,7 +209,7 @@ Expected output here
 \`\`\`
 ```
 
-### 5. Usage (with collapsible advanced)
+#### 5. Usage (with collapsible advanced)
 
 ```markdown
 ## Usage
@@ -147,7 +226,7 @@ Expected output here
 </details>
 ```
 
-### 6. Configuration (table format)
+#### 6. Configuration (table format)
 
 ```markdown
 | Option    | Type   | Default     | Description  |
@@ -157,9 +236,9 @@ Expected output here
 
 ---
 
-## Step 5: Visual Engineering
+### Visual Engineering
 
-### When to Use What
+#### When to Use What
 
 | Visual Type  | Use Case                | Tool          |
 | ------------ | ----------------------- | ------------- |
@@ -167,11 +246,11 @@ Expected output here
 | Diagram      | Architecture, data flow | Mermaid       |
 | Screenshot   | UI apps, dashboards     | With alt text |
 
-### Visual Density
+#### Visual Density
 
 **Target:** 1 visual per 300 words. If exceeded, add code block, diagram, or break into subsections.
 
-### Mermaid Diagrams (GitHub-native)
+#### Mermaid Diagrams (GitHub-native)
 
 ```markdown
 \`\`\`mermaid
@@ -180,7 +259,7 @@ A[Input] --> B[Process] --> C[Output]
 \`\`\`
 ```
 
-### Visual Placeholders
+#### Visual Placeholders
 
 Insert specific placeholders for visuals identified in `think-tank`:
 
@@ -188,7 +267,7 @@ Insert specific placeholders for visuals identified in `think-tank`:
 > **Visual:** [Description from think-tank] (Use tool: VHS/Mermaid)
 ```
 
-### Accessibility Requirements
+#### Accessibility Requirements
 
 - **Alt text:** Always descriptive, never empty
 - Bad: `![](image.png)`
@@ -196,7 +275,7 @@ Insert specific placeholders for visuals identified in `think-tank`:
 
 ---
 
-## Step 6: Anti-Patterns (Never Do)
+### Anti-Patterns (Never Do)
 
 | Anti-Pattern                 | Problem            | Fix                                                 |
 | ---------------------------- | ------------------ | --------------------------------------------------- |
@@ -214,7 +293,7 @@ Insert specific placeholders for visuals identified in `think-tank`:
 
 ---
 
-## Step 7: Quality Metrics
+### Quality Metrics
 
 | Metric                 | Target          | Action if Violated     |
 | ---------------------- | --------------- | ---------------------- |
@@ -225,44 +304,7 @@ Insert specific placeholders for visuals identified in `think-tank`:
 | Quick start visibility | < 30 seconds    | Move above the fold    |
 | Delve Index            | 0               | Remove banned words    |
 
----
-
-## Step 8: Verification Against Previous Steps
-
-**Before finalising, cross-check against each preparatory step:**
-
-### Deep Dive Verification
-
-- [ ] Tech stack mentioned matches deep-dive findings
-- [ ] Prerequisites include all system dependencies identified
-- [ ] Entry points documented match identified entry points
-- [ ] Installation steps work for the detected ecosystem
-
-### Crystal Ball Verification
-
-- [ ] Roadmap section included (if opportunities identified)
-- [ ] Future features mentioned align with crystal-ball analysis
-- [ ] Technical debt items acknowledged where relevant
-- [ ] Version/maturity signals match project state
-
-### Brain-Jam Verification
-
-- [ ] Tone matches the chosen angle (Deep Tech vs Pragmatic vs etc.)
-- [ ] Voice is consistent throughout
-- [ ] Marketing angle applied to hero section and description
-- [ ] Target audience language used appropriately
-
-### Think-Tank Verification
-
-- [ ] Badge selection matches think-tank recommendations
-- [ ] Section order follows the researched blueprint
-- [ ] Visual strategy implemented as planned
-- [ ] Patterns borrowed from exemplars applied correctly
-- [ ] Anti-patterns from research avoided
-
----
-
-## Step 9: The Final Audit
+### The Final Audit
 
 Before outputting, review against `references/anti-patterns.md`:
 
@@ -272,14 +314,3 @@ Before outputting, review against `references/anti-patterns.md`:
 - [ ] Are headers semantic (e.g., "Zero-Config Build" vs "Features")?
 - [ ] Does the Quick Start work in < 30 seconds?
 - [ ] No "The Problem / The Solution" framing used?
-
----
-
-## Output
-
-Present the final README in a single, copy-pasteable Markdown block.
-
-**Ask:** "README complete. Want to refine anything, or ship it?"
-
-- If refine -> make edits
-- If ship -> write to README.md, commit, done

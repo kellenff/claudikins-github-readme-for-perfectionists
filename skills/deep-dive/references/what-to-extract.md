@@ -12,10 +12,11 @@
 - [ ] Check for `src/index.ts` with exports → **Library**
 - [ ] Check for `src/main.ts` or `app.ts` → **Application**
 - [ ] Check for `plugin.json` or `.claude-plugin/` → **Plugin**
-- [ ] Check for `src/server.ts` or API routes → **API/Server**
+- [ ] Check for `src/server.ts`, `app.py` or API routes → **API/Server**
 - [ ] Check for `Dockerfile` as sole focus → **Container**
 - [ ] Check `package.json` for `bin` field → **CLI Tool**
 - [ ] Check `package.json` for `main`/`exports` → **Library**
+- [ ] Check `package.json` for `scripts.start` → **Application**
 - [ ] Check `setup.py` for `console_scripts` → **Python CLI**
 - [ ] Check `Cargo.toml` for `[[bin]]` → **Rust CLI**
 
@@ -43,7 +44,7 @@
 
 ### Language Version Requirements
 
-- [ ] `engines` field in package.json
+- [ ] `engines` field in package.json (`node` and `npm`)
 - [ ] `requires-python` in pyproject.toml
 - [ ] `rust-version` in Cargo.toml
 - [ ] `.nvmrc` / `.node-version`
@@ -128,9 +129,9 @@
 
 ### Badge Sources
 
-- [ ] Build status badge available
-- [ ] Coverage badge available
-- [ ] Version/package badge available
+- [ ] Build status badge available (CI workflow)
+- [ ] Coverage badge available (`codecov/codecov-action`)
+- [ ] Version/package badge available (release workflow or package registry)
 - [ ] License badge needed
 
 ---
@@ -189,7 +190,7 @@
 - [ ] Module-level docstrings
 - [ ] JSDoc on main exports
 - [ ] Existing README intro
-- [ ] CLI `--help` text
+- [ ] CLI `--help` text, or its source (`.name()`, `.description()`, `.version()` calls)
 - [ ] GitHub repo description
 - [ ] Comments in main entry file
 
@@ -250,26 +251,40 @@ Map findings to README sections:
 
 ---
 
-## Output: Reality Report
+## Output template
 
-After checking all items, synthesise into:
+The body of `1-facts.md`, below its frontmatter. End every fact with its source and confidence, for example
+`(package.json:12, high)`. Write "none found" for an empty section instead of removing it.
 
 ```markdown
-# Deep Dive Findings
+# Facts
 
 ## Project Overview
 
 - **Type:** [CLI/library/framework/plugin/app/API]
 - **Tech Stack:** [languages, frameworks]
-- **Value Proposition:** [1-2 sentence problem/solution]
-- **Entry Point:** [main file/command]
-- **Confidence:** [High/Medium/Low]
+- **Value Proposition:** [1-2 sentences: what it does and for whom]
 
 ## Dependencies
 
 - **Runtime:** [Node 18+, Python 3.10+, etc.]
 - **System:** [any system dependencies]
-- **Heavy Lifters:** [top 3-5 critical deps]
+- **Heavy Lifters:** [top 5-7 critical deps]
+- **Dev:** [dev dependencies of note]
+
+## Entry Points
+
+- [what it does]
+
+## CI
+
+- **Build:** [workflow files]
+- **Badge Sources:** [available CI/coverage/version]
+
+## Documentation State
+
+- **Existing:** [what exists]
+- **Missing:** [what's needed]
 
 ## Friction Report
 
@@ -278,26 +293,12 @@ After checking all items, synthesise into:
 - **Weirdness:** [any gotchas]
 - **Platform Limits:** [any constraints]
 
-## Documentation State
-
-- **Existing:** [what exists]
-- **Missing:** [what's needed]
-- **Badge Sources:** [available CI/coverage/version]
-
 ## User Context
 
 - **Common Struggles:** [from chat history]
 - **Decisions Made:** [key decisions]
 
-## Missing Information (Blockers)
+## Missing Information
 
 - [ ] [anything you couldn't determine]
 ```
-
----
-
-## Handoff
-
-**Ask:** "Does this accurately represent the codebase? Any missing information?"
-
-**Then:** Proceed to `crystal-ball` to predict what this project COULD become.

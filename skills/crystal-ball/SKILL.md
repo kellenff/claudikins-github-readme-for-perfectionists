@@ -1,15 +1,30 @@
 ---
 name: crystal-ball
-description: "Use when analysing future opportunities after deep-dive phase. Identifies performance improvements, technical debt, security hardening, and feature gaps. Outputs roadmap candidates table."
+description: "Phase 2 of GRFP: finds what the project could improve and which of it may be public. Use only when `grfp` or the user calls it by name."
 ---
+
+Project root: ${CLAUDE_PROJECT_DIR}
+Plugin root: ${CLAUDE_PLUGIN_ROOT}
 
 # The Crystal Ball
 
 **Goal:** Identify what the codebase **COULD BE**, not what it IS.
 
-## Step 1: Load Reference
+Before the first step, read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md`. It decides how this phase starts, saves, revises, is approved
+and hands over. If the read of any guide file is refused, name that file and stop. Never continue without its rules.
 
-Read `references/roadmap-patterns.md` for presentation patterns and anti-patterns.
+## Workflow
+
+1. Read the approved facts in `<project>/.grfp/1-facts.md`.
+2. Read `${CLAUDE_PLUGIN_ROOT}/skills/crystal-ball/references/roadmap-patterns.md` for presentation patterns and anti-patterns.
+3. Work through the analysis checklist below.
+4. Save `<project>/.grfp/2-roadmap.md` as a new draft, with the output template below.
+5. Show the items as a numbered list and ask: "Which items may be public?" Say that only public items can appear in the
+   README and that the others are kept in `.grfp/private-roadmap.md`. Then stop and wait.
+6. When the author has answered, approve with the two ordered writes under "Approval" in `state.md`.
+
+An unclear answer about which items may be public is not approval: ask again. No item is public unless the author says so,
+and "none" is a valid answer.
 
 ---
 
@@ -67,47 +82,23 @@ Based on project type, identify:
 - User-requested features (check GitHub issues if accessible)
 - Competitive features (what similar tools have)
 
-## Output Format
+## Output template
 
-**REQUIRED:** Return the analysis in this specific markdown format so `pen-wielding` can read it.
+The body of `2-roadmap.md`, below its frontmatter. Security problems never appear in this file.
 
 ```markdown
-# Roadmap Candidates
+# Roadmap
 
-## Performance Opportunities
-| Location | Current | Opportunity | Impact |
-|----------|---------|-------------|--------|
-| `src/search.ts:45` | O(n²) nested loops | Use Map for O(1) lookup | High |
-| `src/api.ts:120` | Sequential API calls | Batch with Promise.all | Medium |
+## [Title]
 
-## Technical Debt
-| Location | Issue | Suggested Fix |
-|----------|-------|---------------|
-| `src/utils.ts:30` | TODO from 6 months ago | Implement or remove |
-| `package.json` | lodash@3.x outdated | Upgrade to 4.x |
-
-## Feature Gaps
-| Feature | Why It Matters | Effort |
-|---------|----------------|--------|
-| Config file support | Users want persistent settings | Medium |
-| Fluent data access | Stop two-step retrieval dance | Low |
-
-## Security Hardening
-| Location | Risk | Recommendation |
-|----------|------|----------------|
-| `src/cli.ts:15` | No input sanitisation | Validate before use |
-
-## Complexity Notes
-| Function | Complexity | Plain English |
-|----------|------------|---------------|
-| `findMatches()` | O(n²) | Compares every item - slow for large lists |
-
-## Community Help Wanted
-| Task | Context |
-|------|---------|
-| Add Tests | `src/core/` has 0% coverage |
-| Examples | Create `examples/` folder with basic usage |
+- **Category:** [performance | debt | feature | community]
+- **Location:** [`file:line`, or "project" if it has no single place]
+- **Reason:** [why it matters, in plain English]
+- **Impact:** [High | Medium | Low]
+- **Public:** no
 ```
+
+`private-roadmap.md` uses the same item format, without frontmatter.
 
 ## Important
 
@@ -117,13 +108,6 @@ Based on project type, identify:
 - Prioritise by impact (High/Medium/Low)
 - Don't overwhelm - top 5-10 items per category max
 
-## Handoff
+## After approval
 
-**Goal:** Transition from technical analysis to creative brainstorming.
-
-1. **Present Findings:** Show the "Roadmap Candidates" tables.
-2. **Verify:** Ask the user:
-   > "The Crystal Ball has spoken. Happy with these insights, or want to explore more? Ready for a brain-jam with Gemini?"
-3. **Transition:**
-   - If user wants changes: Refine the analysis.
-   - If user is satisfied: **"Proceeding to brain-jam."**
+Follow "Starting a phase" in `state.md`. The next command is `/claudikins-grfp:brain-jam`.
