@@ -47,10 +47,10 @@ evidence work is checked by a full five-phase run, which needs Gemini gone first
 **Purpose**: a compliant baseline and an installable fork
 
 - [X] T001 Remove the Sync Impact Report comment from `.specify/memory/constitution.md` and confirm that it says version 2.0.0. Commit it together with `specs/001-resumable-readme-workflow/` as item 0, with a message that states what changed in the constitution and why
-- [ ] T002 [P] Update `.claude-plugin/plugin.json` from the template in `handoff.md` item 1: version 2.0.0, `author.name` `Kellen Frodelius-Fujimoto` without an email, and `homepage` and `repository` both `https://github.com/kellenff/claudikins-github-readme-for-perfectionists`. No `engines` field and no mention of Gemini
-- [ ] T003 [P] Create `.claude-plugin/marketplace.json` from the template in `handoff.md` item 1: marketplace `grfp`, `owner.name` `Kellen Frodelius-Fujimoto`, plugin `claudikins-grfp`, source `./`
-- [ ] T004 [P] Add `Copyright (c) 2026 Kellen Frodelius-Fujimoto` below the existing copyright line in `LICENSE`, leaving that line unchanged
-- [ ] T005 Run `claude plugin validate . --strict`, then install from the local path as `claudikins-grfp@grfp` with an empty `CLAUDE_CONFIG_DIR`. Fix `.claude-plugin/` until both work, confirm that `LICENSE` has both copyright lines, then commit item 1
+- [X] T002 [P] Update `.claude-plugin/plugin.json` from the template in `handoff.md` item 1: version 2.0.0, `author.name` `Kellen Frodelius-Fujimoto` without an email, and `homepage` and `repository` both `https://github.com/kellenff/claudikins-github-readme-for-perfectionists`. No `engines` field and no mention of Gemini
+- [X] T003 [P] Create `.claude-plugin/marketplace.json` from the template in `handoff.md` item 1: marketplace `grfp`, `owner.name` `Kellen Frodelius-Fujimoto`, plugin `claudikins-grfp`, source `./`
+- [X] T004 [P] Add `Copyright (c) 2026 Kellen Frodelius-Fujimoto` below the existing copyright line in `LICENSE`, leaving that line unchanged
+- [X] T005 Run `claude plugin validate . --strict`, then install from the local path as `claudikins-grfp@grfp` with an empty `CLAUDE_CONFIG_DIR`. Fix `.claude-plugin/` until both work, confirm that `LICENSE` has both copyright lines, then commit item 1
 
 **Checkpoint**: the fork validates and installs.
 

@@ -1,0 +1,14 @@
+{
+  "name": "grfp",
+  "description": "GitHub README for Perfectionists",
+  "owner": {
+    "name": "Kellen Frodelius-Fujimoto"
+  },
+  "plugins": [
+    {
+      "name": "claudikins-grfp",
+      "source": "./",
+      "description": "Research-driven README writing in five gated phases."
+    }
+  ]
+}
