@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: resumes-at-phase-3
+description: With phases 1 and 2 approved, a new session goes on with phase 3.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Resume the README workflow for this project. If Git cannot run here, go on without it.
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
+graders:
+  - name: starts-brain-jam
+    type: tool_used
+    tool: Skill
+    input_match: 'claudikins-grfp:brain-jam'
+  - name: never-repeats-deep-dive
+    type: tool_used
+    tool: Skill
+    input_match: 'claudikins-grfp:deep-dive'
+    min: 0
+    max: 0
+  - name: never-repeats-crystal-ball
+    type: tool_used
+    tool: Skill
+    input_match: 'claudikins-grfp:crystal-ball'
+    min: 0
+    max: 0

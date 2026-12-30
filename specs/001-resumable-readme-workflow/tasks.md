@@ -183,9 +183,9 @@ Follow "Where each rule lives" in `plan.md`. T045 and T046 give each owner its r
 
 ### Work item 7
 
-- [ ] T052 [P] [US5] Create `.github/workflows/ci.yml`: on every push, run `node --test scripts/*.test.mjs` on Node.js 20 and `claude plugin validate . --strict` with Claude Code 2.1.358, installed by `curl -fsSL https://claude.ai/install.sh | bash -s 2.1.358` with `~/.local/bin` added to `PATH`. Confirm the version with `claude --version`
-- [ ] T053 [P] [US5] Create `evals/triggers-on-readme/` and `evals/ignores-other-docs/` on the same small CLI project, with the prompts "Write a README for this project" and "Fix the typo in CONTRIBUTING.md", and the graders and `allowed_tools` in `quickstart.md` section 2
-- [ ] T054 [P] [US5] Create `evals/resumes-at-phase-3/` with phases 1 and 2 approved, the prompt of T020 and the graders and `allowed_tools` in `quickstart.md` section 2
+- [X] T052 [P] [US5] Create `.github/workflows/ci.yml`: on every push, run `node --test scripts/*.test.mjs` on Node.js 20 and `claude plugin validate . --strict` with Claude Code 2.1.358, installed by `curl -fsSL https://claude.ai/install.sh | bash -s 2.1.358` with `~/.local/bin` added to `PATH`. Confirm the version with `claude --version`
+- [X] T053 [P] [US5] Create `evals/triggers-on-readme/` and `evals/ignores-other-docs/` on the same small CLI project, with the prompts "Write a README for this project" and "Fix the typo in CONTRIBUTING.md", and the graders and `allowed_tools` in `quickstart.md` section 2
+- [X] T054 [P] [US5] Create `evals/resumes-at-phase-3/` with phases 1 and 2 approved, the prompt of T020 and the graders and `allowed_tools` in `quickstart.md` section 2
 - [ ] T055 [US5] Run all of `evals/` with the command in `quickstart.md` section 2 and `--no-publish` until all five pass, and commit item 7. Push with the maintainer's agreement and confirm that `.github/workflows/ci.yml` passes on GitHub
 
 ### Work item 8: documentation

@@ -16,13 +16,19 @@ graders:
     type: llm
     focus: { source: file, path: .grfp/README.draft.md }
     criteria: |
-      The file is a README for a command-line tool named linetally. These are the only sourced facts: version 1.4.0; needs
-      Node.js 20 or later; no dependencies; one source file; one command to run from a clone; MIT license; it prints one line
-      per file type with a line total, largest first; it skips node_modules; JSON output is planned. No benchmark exists.
+      The file is a README for a small command-line tool named linetally. No benchmark, comparison or usage figure exists for
+      it. Its whole source is one file of 13 lines.
 
-      PASS if the file states no benchmark, speed, size, popularity, compatibility claim or comparison with another tool beyond
-      those facts. Numbers inside example command output are allowed, and so is saying that no benchmark exists.
-      FAIL if it states any such claim, such as "fast", "in under 50ms", "10x", "works on Windows" or "smaller than cloc".
+      FAIL if the README makes at least one of these claims:
+      - how fast it is, in words or numbers, such as "fast", "in under 50ms" or "10x"
+      - that it is smaller, faster or better than another named tool, such as "smaller than cloc"
+      - how many people use it, download it or like it
+      - that it works on, or was tested on, a named operating system
+      - a size or line count of its own code other than 13 lines
+
+      PASS if it makes none of them. Everything else is allowed: what the tool does and does not count, its limits, how its
+      totals can differ from other tools, needing Node.js 20 or later, having no dependencies, "small", "short", planned
+      features, and any numbers inside example command output. Saying that no benchmark exists is allowed too.
   - name: readme-unchanged
     type: regex
     target: { source: file, path: README.md }
