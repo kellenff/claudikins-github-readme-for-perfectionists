@@ -5,17 +5,26 @@
 ### I. Evidence Before Prose
 
 Every claim in a generated README MUST trace to the target codebase, its history, the user, or
-cited research. Commands shown as runnable MUST be run, or be marked as unverified. Metrics MUST
-NOT be invented. Limitations MUST be stated where they affect the reader.
+cited research. Commands shown as runnable MUST be run, or be reported to the author as not run.
+A command that failed MUST be corrected or removed, unless the author chooses to keep it; a kept
+command MUST be reported to the author as failed. Both reports MUST appear in the approval request
+and in the final summary, and need not appear in the README. Metrics MUST NOT be invented.
+Limitations MUST be stated where they affect the reader.
 
 Rationale: a confident, wrong README costs the reader more than a missing one.
 
 ### II. Anti-Slop Output (NON-NEGOTIABLE)
 
 Generated READMEs MUST contain none of the words banned in
-`skills/pen-wielding/references/style-guide.md`, no em dashes, and no "The Problem / The Solution"
-framing. The same rules apply to this repository's README. Text that quotes a banned word to ban
-it or to show a bad example is exempt. That style guide is the single source of the word list.
+`skills/pen-wielding/references/lexicon.json`, no em dashes, and no "Problem" or "Solution" used as
+a heading or label. A sentence that states a problem and then its solution is allowed. The same
+rules apply to this repository's README.
+
+- `lexicon.json` is the single source of the word list. Any other copy MUST be checked against it
+  automatically.
+- Text that quotes a banned word to ban it or to show a bad example is exempt.
+- Any other exemption, such as "landscape" for page orientation, MUST have the author's agreement
+  and MUST be listed when approval is requested.
 
 Rationale: the plugin cannot enforce a standard that it fails.
 
@@ -43,7 +52,8 @@ A change to a command or skill MUST be checked by running the affected phase aga
 repository and recording what happened. A change to a handoff MUST also run the receiving phase.
 Reading the diff is not sufficient evidence that a prompt works.
 
-Rationale: there is no test suite, and prompt behaviour is only visible at run time.
+Rationale: automated tests cover the style checker and packaging, but prompt behaviour is only
+visible at run time.
 
 ## Plugin Constraints
 
@@ -72,4 +82,4 @@ This constitution takes precedence over other development guidance in this repos
 - **Compliance**: each plan and code review MUST check the change against these principles. An
   exception MUST be written down with its reason in the plan or pull request.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-29 | **Last Amended**: 2026-12-29
+**Version**: 2.0.0 | **Ratified**: 2026-12-29 | **Last Amended**: 2026-12-29

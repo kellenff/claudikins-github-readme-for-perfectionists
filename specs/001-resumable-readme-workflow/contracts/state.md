@@ -1,0 +1,156 @@
+# Contract: workflow state
+
+This becomes `skills/grfp/references/state.md`. Fields and files are in [data-model.md](../data-model.md).
+
+## Paths
+
+Claude Code fills in `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_PLUGIN_ROOT}` only in the text of a `SKILL.md`, not in files
+read later (tested, research R16). So:
+
+- Every `SKILL.md` starts with `Project root: ${CLAUDE_PROJECT_DIR}` and `Plugin root: ${CLAUDE_PLUGIN_ROOT}`, and names
+  each reference file by its full path.
+- Reference files, including this one, write `<project>` and `<plugin>` and never use the variables.
+- State is in `<project>/.grfp/`. Always use absolute paths, because the shell's current directory can change. Agents get
+  the absolute project path in their prompt.
+
+## Choosing the next phase
+
+On every turn that chooses a phase, `grfp` reads the five numbered files from disk, and checks that `5-record.md` and
+`README.draft.md` either both exist or are both missing. It takes the first phase that is not `approved`:
+
+| Its state | Action |
+| --- | --- |
+| `draft`, missing, `outdated` or damaged | call that phase's skill |
+| none left | say the README is done; offer to re-run a phase or restart |
+
+Never use the conversation to decide. **`grfp` never shows a result, asks a gate question or changes a status itself.** It
+always calls the phase's skill with the Skill tool, even for a waiting draft. The skill holds the approval steps, and
+calling `pen-wielding` is what starts the automatic style check.
+
+`grfp` passes `--from-grfp`, and adds `--rerun` when the author chose to re-run or refresh. If they accepted a refresh from a
+later phase than the earliest, the commit that the warning named follows it: `--rerun <commit>`.
+
+## Starting a phase
+
+| Own result | Without `--rerun` | With `--rerun` |
+| --- | --- | --- |
+| `draft` | show it for approval and offer to run again; do not run | run |
+| `approved`, missing, `outdated` or damaged | run | run |
+
+First, if an earlier result is not `approved`, name it and its state, show the command that fixes it, and stop.
+
+Whenever a result is damaged, an earlier one or the phase's own, also name the file and the missing or invalid field. For a
+phase 5 record without its draft, or the reverse, name the missing file. For the phase's own result, then run.
+
+For phase 5, a waiting draft is checked and its errors are fixed before it is shown.
+
+After approval, a phase called with `--from-grfp` hands back to `grfp`, which chooses again. Otherwise it stops and shows
+the next command. After phase 5, both show the final summary.
+
+## Saving a new draft
+
+Before anything else is written to `.grfp/`, by a skill or an agent, create the folder and
+`.grfp/.gitignore` containing `*`. The skill does this, and `crystal-ball` does it before it starts the
+auditor.
+
+When a run saves its first draft, do these in order, without stopping between them:
+
+1. Set this phase's own result to `outdated`, if it has a readable one, and then every later result.
+2. Write the result with `status: draft`, the current commit and today's date.
+
+If this is interrupted, the same phase runs again. At worst that repeats work; stale work never stays approved.
+
+Phase 5 replaces step 2 with this:
+
+1. Copy `README.baseline.new.md` over `README.baseline.md`. If `README.baseline.absent` exists instead, delete the
+   old baseline.
+2. Write `README.draft.md`.
+3. Write `5-record.md` with all the usual fields and `status: draft`, plus the `baseline` value and `checked: no`. Fill all four
+   lists now: evidence, every command in the draft without a recorded result as `not-asked`, exemptions and omitted claims.
+4. Delete `README.baseline.new.md` or `README.baseline.absent`.
+
+Step 2 can trigger style feedback from the hook. Finish steps 3 and 4 before acting on it.
+
+Revising a saved draft changes no other result's status and not the baseline. In phase 5, set `checked: no`
+before the change, then check again as below.
+
+**The lists in `5-record.md` are saved as things happen, never collected for later.** Write each of these before asking the
+next question or going on: a source the author gives, a claim left out, an answer about a command, a command's result.
+Record an agreed exemption before adding it to the draft. After any other revision, update the lists to match the draft.
+
+Starting a phase changes no status. It may write only the ignore file, the two `README.baseline` files for an unsaved
+run, the private findings files, and `declined-commits`.
+
+## Starting a phase 5 run
+
+This applies to a run, not to a resumed draft. If `README.baseline.new.md` or `README.baseline.absent` exists, an
+earlier run stopped before saving: keep it, so that edits made since then are still detected. Otherwise copy
+`README.md` to `README.baseline.new.md`, or create an empty `README.baseline.absent` if there is no `README.md`.
+
+A copy kept from a run abandoned long ago can cause one extra question before publishing. It cannot hide an edit.
+
+## Check status of the draft (phase 5)
+
+`checked` always describes the current text of `README.draft.md`. Set it after every save, revision and resume of a
+waiting draft. Never change it in an `approved` record: a new run writes its own when it saves.
+
+| Situation | `checked` |
+| --- | --- |
+| the text is about to change, or has not been checked yet | `no` |
+| the linter exits 0 on the current text | `yes`, whatever it was before |
+| the linter cannot run, and the author agreed to continue | `no-agreed` |
+| the linter cannot run, and the author did not agree | write nothing; stop |
+
+Ask about continuing unchecked once each time `pen-wielding` starts, including for a resumed draft, before drafting or
+showing anything. The answer covers every revision until the skill ends. An older `no-agreed` is not an answer.
+
+## Approval
+
+- Only a reply that accepts the shown result sets `approved`. "Approved, but change X" is a change request:
+  revise, save, and show it again.
+- Each gate question is the approval. Do not ask a second one.
+- An `outdated` or damaged result is never offered for approval.
+- **Phase 2 is approved in two writes, in this order.** Never just change `status` in place:
+  1. Write every item not marked public to `private-roadmap.md`, replacing the file. Write it even if it is empty.
+  2. Write `2-roadmap.md` once, with only the public items and `status: approved`.
+
+  If this stops after the first write, `2-roadmap.md` is still a complete draft and is shown again. An approved
+  `2-roadmap.md` never contains an item that is not public.
+
+## Commit warning
+
+- Current commit: `git -C <root> rev-parse --verify -q HEAD`. Any failure means `none`.
+- Warn when a `draft` or `approved` result records a commit other than `none` that differs from the current
+  one, the current one is not `none`, and `declined-commits` does not list the current one.
+- Name each such result. Offer to re-run from the earliest, or from one the author picks.
+- If they accept, call that phase with `--rerun`. It starts at once without checking again.
+- If they decline, add the current commit as a line in `declined-commits`.
+- If they accept from a later phase than the earliest, they chose to keep the ones before it. That phase is called with
+  `--rerun <commit>`, and adds exactly that commit, not the current one, but only after its first draft is saved. Until then nothing is recorded, so quitting
+  early brings the warning back.
+- `--status` always shows the difference, and adds "refresh declined" where it applies.
+- `grfp` checks each time it chooses a phase. A phase checks at its start only when it was run without
+  `--from-grfp` and `--rerun`.
+
+## Arguments to `grfp`
+
+| Argument | Behavior |
+| --- | --- |
+| none, `--resume` | start or resume. With `--resume` and no state, say so and start phase 1 |
+| `--status` | status, date and commit warning per phase, and the next phase. Writes nothing |
+| `--restart` | ask first; move everything except `.gitignore` and `archive/` to `archive/<timestamp>/`; start phase 1. With no state, say so and start phase 1 |
+| other | list the valid arguments and stop |
+
+## Publishing (phase 5)
+
+1. Require `checked: yes`, or `no-agreed`, and an approving reply.
+2. If `README.md` differs from the baseline and from the draft, or was created or deleted, show the
+   difference and ask. If declined, leave the file and the status alone.
+3. Write `README.md` from the draft with the Write tool, so that the automatic check runs, and confirm that they match
+   with `cmp -s`. If they differ, copy the draft with `cp`, compare again, and run the linter's command-line form on
+   `README.md`, because the hook does not see `cp`. With `checked: no-agreed`, skip that linter run. If the files still
+   differ, or the linter reports an error, treat it as a failed write.
+4. Only then set `5-record.md` to `approved`, and delete any `README.baseline.new.md` or `README.baseline.absent`. If the write failed, say so and keep the draft.
+5. Never commit.
+
+The baseline changes only when a new run saves its draft. Revising or resuming never changes it.
