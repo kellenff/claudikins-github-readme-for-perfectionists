@@ -64,8 +64,9 @@ Added in work item 4.
 
 ### 9. Ask for approval
 
-First make sure that `checked` describes the current text, as "Check status of the draft" says. Then show the draft, and list
-from `5-record.md`:
+First run `cksum` on the draft and note the result for publishing. Then make sure that `checked` describes the current text, as
+"Check status of the draft" says. If that changes the draft, start this step again. Then read the draft from disk, show it,
+and list from `5-record.md`:
 
 - the check result. If `checked` is `no-agreed`, say clearly that the draft was **not checked**
 - exemptions
@@ -116,9 +117,9 @@ finished, that the draft is still saved, and whether `README.md` was changed.
 - [ ] Patterns borrowed from exemplars applied correctly
 - [ ] Anti-patterns from research avoided
 
-## Old writing rules (removed in work item 6)
+## Writing rules
 
-### Writing Rules (Always Enforced)
+### Always enforced
 
 #### Style
 

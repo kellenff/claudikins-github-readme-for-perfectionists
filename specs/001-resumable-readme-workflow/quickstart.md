@@ -131,6 +131,14 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Make `README.draft.md` unreadable with `5-record.md` `approved`, then run `--status` | phase 5 is damaged; the file and the error are named; the README is not reported as done |
 | 2 | Make `declined-commits` unreadable, commit, then resume | the file and the error are named, and it stops |
 | 2 | Delete `README.md` just after publishing compares it with the baseline | asked before it is created again |
+| 2 | Edit `README.md` after drafting, approve, and edit it again while publishing asks about the first edit. Then agree | the second edit is shown, and it asks again before replacing it |
+| 2 | Edit `README.md` just after publishing compares it with the baseline, before it is read | asked before the edit is replaced |
+| 2 | Edit `README.draft.md` while the approval question waits, then approve | it is not published; the changed draft is shown, and approval is asked again |
+| 2 | Make `README.baseline.md` unreadable, approve, then run phase 5 with `--rerun` as advised | the unreadable file is renamed, and the new draft is saved with a readable `README.baseline.md` |
+| 2 | Break the branch file in `.git/refs/heads/`, agree to go on, and save and approve phase 1. Repair it and resume | `commit` is `unknown`; after the repair, a refresh is offered |
+| 2 | Resume a waiting phase 5 draft when the style checker cannot run | it asks about going on unchecked before it shows the draft |
+| 2 | With phases 1 and 2 approved, ask for one change to the facts, then approve it | the change is saved as a `draft` and shown; phase 2 becomes `outdated`; the other facts are the same |
+| 2 | With phase 2 approved and items in `private-roadmap.md`, ask for one change to a public item | all items, also the private ones, are in the new draft |
 
 ## 5. Release runs (FR-046)
 

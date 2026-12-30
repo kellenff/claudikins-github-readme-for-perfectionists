@@ -86,7 +86,7 @@ candidates were tried, or searches stop giving new ones. With none readable, it 
 7. Ask which of the `not-asked` commands may run. Fix a failure and, with permission, run it again, or remove it, unless
    the author keeps it. A declined command becomes `not-run`.
 8. If the draft changed since the last check, repeat steps 5 and 6, then step 7 for any new command.
-9. Ask for approval and list: the check result, exemptions, commands not run, failed commands kept, and omitted claims, so
+9. Note the draft's `cksum`, so that a later edit is not published unseen. Ask for approval and list: the check result, exemptions, commands not run, failed commands kept, and omitted claims, so
    the author can supply a source.
 10. Publish as in state.md, then show the same lists as the final summary. Say that `README.md` was written only if it was.
 

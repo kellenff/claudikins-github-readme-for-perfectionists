@@ -17,7 +17,7 @@ All state is in `.grfp/` at the project root. Rules for reading and writing it a
 | `4-blueprint.md` | Blueprint | `think-tank` | phase 5 |
 | `5-record.md` | Phase 5 record | `pen-wielding` | `grfp`, `pen-wielding` |
 | `README.draft.md` | Draft, README text only | `pen-wielding` | `pen-wielding`, linter |
-| `<name>.unreadable-<YYYYMMDD-HHMMSS>` | A result or draft that could not be read, set aside when its phase saved again | any phase | the author |
+| `<name>.unreadable-<YYYYMMDD-HHMMSS>` | A result, draft or baseline that could not be read, set aside when its phase saved again | any phase | the author |
 | `README.baseline.md` | `README.md` as it was when the run started | `pen-wielding` | `pen-wielding` |
 | `README.baseline.new.md` | Same, for a run with no saved draft yet | `pen-wielding` | `pen-wielding` |
 | `README.baseline.tmp.md` | Unfinished copy of `README.md`; never compared or reused | `pen-wielding` | nobody |
@@ -33,7 +33,7 @@ Used by the five numbered files. The linter's hook also reads `status` from `5-r
 | --- | --- | --- |
 | `phase` | the skill name | must match the file |
 | `status` | `draft`, `approved`, `outdated` | any other value is damage |
-| `commit` | full commit hash, or `none` | must be present |
+| `commit` | full commit hash, `none`, or `unknown` (Git failed when the result was saved) | must be present |
 | `updated` | `YYYY-MM-DD` | must be a date |
 
 `5-record.md` adds:
@@ -54,6 +54,7 @@ without a draft, or a draft without a record. An unreadable `README.draft.md` ma
 | `draft` | author asks for changes | `draft`, shown again |
 | `draft` | author approves (phase 5: and `README.md` is written) | `approved` |
 | `draft`, `approved` | phase is run again and saves | `draft` |
+| `approved` | author asks for changes | a re-run, so `outdated`, then `draft` |
 | `draft`, `approved` | an earlier phase saves a new draft | `outdated` |
 | `draft`, `approved` | its own re-run starts saving | `outdated`, then `draft` in the next step |
 

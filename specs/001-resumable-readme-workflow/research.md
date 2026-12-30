@@ -71,7 +71,8 @@ a throwaway plugin. "Documented" means read in the Claude Code docs, partly thro
 - **Rationale**: works without Git or a hash tool, catches uncommitted edits, creation and deletion, and lets
   the author see what changed. Reusing the copy means that a quit or crash can cause an extra question, but cannot
   hide an edit (FR-011).
-- **Alternatives**: modification time gives false alarms; hash commands differ by platform.
+- **Alternatives**: modification time gives false alarms; hash commands differ by platform. While publishing, `cksum`
+  (POSIX, the same everywhere) only notices edits made during an answer or a read. It does not replace the byte copy.
 
 ## R8. Publishing the approved draft
 
