@@ -105,6 +105,7 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Decline a refresh at commit A, then at B, then check out A | no warning at A |
 | 2 | Set `status: done` in `2-roadmap.md` | file and field are named; phase 2 runs |
 | 2 | With phases 1 to 3 approved, set `status: done` in `1-facts.md`, commit, then resume. Repeat with phase 1 run directly | no refresh is offered; phase 1 runs |
+| 2 | With phases 1 to 3 approved, delete `2-roadmap.md`, commit, then resume. Decline the refresh | only phase 1 is offered; phase 2 then runs, and does not ask again |
 | 2 | `--restart` | asks; old state is in `.grfp/archive/` |
 | 5 | Hide Node.js from `PATH`, then run phase 5 | told before drafting; no hook notices; approval says "not checked" |
 | 4 | In a change request for the draft, supply a figure | it is saved under *Evidence* in `5-record.md`, with the author as its source |
