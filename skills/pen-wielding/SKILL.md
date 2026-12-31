@@ -70,11 +70,16 @@ Save the draft and its record with all the steps under "Saving a new draft", inc
 ### 5. Compare the draft with its record
 
 The author can edit the draft at any time, so do this for a resumed draft too. First run `cksum` on the draft and note the result:
-step 8 uses it to find later edits, whoever made them.
+step 8 uses it to find later edits, whoever made them. If `cksum` fails here or in a later step, name the file, show the error and
+stop: the draft stays saved, and nothing is published.
 
 **Commands.** Find every command in the draft that a reader is told to run, and compare them with *Commands* in `5-record.md`. Add
 each one that is not listed there as `not-asked`; a command whose text changed is a new one. Remove an
 entry only if its command was taken out of the draft, not if it was run to source a claim. Save the record before going on.
+
+**Claims.** Compare every number, benchmark, compatibility claim and comparison in the draft with the evidence rule above. For one
+without a saved source, ask the author for it, and save the answer under *Evidence*. If there is none, take the claim out and list it
+under *Omitted claims*.
 
 **Exemptions.** These are the comments `<!-- grfp-allow: word -->`, which permits a word in the whole file, and
 `<!-- grfp-lint-disable -->` with `<!-- grfp-lint-enable -->`, which switch checking off for a region.
