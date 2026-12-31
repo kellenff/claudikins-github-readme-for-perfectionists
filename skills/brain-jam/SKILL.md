@@ -52,8 +52,9 @@ Hold at least three rounds. A round is one message from you and the critic's rep
 
 Go on after round 3 while the critic's strongest objection has neither been answered nor changed the angle.
 
-1. Start `claudikins-grfp:voice-critic` with the whole briefing in its prompt, because it cannot read files: the facts, the
-   public roadmap items, the author's three answers and your opening position. Wait for its reply. This is round 1.
+1. Start `claudikins-grfp:voice-critic` with the whole briefing in its prompt, because it cannot read files: the facts without
+   their *User Context* section, the public roadmap items, the author's three answers and your opening position. Wait for
+   its reply. This is round 1.
 2. Continue the same agent with `SendMessage` for each later round, and wait for each reply. If `SendMessage` is not
    listed, load it first with `ToolSearch` (`select:SendMessage`).
 3. If it cannot be loaded, or the agent cannot be continued, start a new `claudikins-grfp:voice-critic` with the briefing and

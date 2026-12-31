@@ -27,7 +27,8 @@ Users progress through three cognitive stages:
 ## Section Ordering by Project Type
 
 The project type decides the order, because each type has a different friction point. Leave out a section that has nothing
-sourced to say. A table of contents, when one is needed, goes after the features or introduction.
+sourced to say. A table of contents, when one is needed, goes after the features or introduction. For any other type, use
+the list whose primary friction is closest, and name that choice in the section plan.
 
 ### CLI Tools (ripgrep, fzf, bat)
 
