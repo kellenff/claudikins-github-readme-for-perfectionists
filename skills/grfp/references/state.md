@@ -172,7 +172,8 @@ Record an agreed exemption before adding it to the draft. After any other revisi
 
 At the start of a run, before reading anything outside `.grfp/`, note the current commit as "Commit warning" says. Save that
 one, even if a commit was made since: the content comes from it, and the warning then appears for the newer one. If it is no
-longer known when the draft is saved, save `unknown`.
+longer known when the draft is saved, save `unknown`. The one exception is a re-run for a single change, which keeps the old
+`commit` as said above.
 
 Starting a phase changes no status. It may write only the ignore file, the `README.baseline` files for an unsaved
 run, the private findings files, and `declined-commits`.
