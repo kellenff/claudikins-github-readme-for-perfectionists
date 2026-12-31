@@ -64,7 +64,7 @@ that write and then stays silent for the rest of the session. The draft file is 
 | `banned-word` | error | each match |
 | `em-dash` | error | each `—`, `&mdash;`, `&#8212;` or `&#x2014;`, with the `x` in either case |
 | `empty-alt` | error | each Markdown or HTML image with missing or blank alt text |
-| `problem-solution-heading` | error | each heading whose whole text is "Problem", "The Problem", "Solution" or "The Solution", ignoring case, emphasis and end punctuation |
+| `problem-solution-heading` | error | each heading whose whole text is "Problem", "The Problem", "Solution" or "The Solution", ignoring case, emphasis, end punctuation and struck-through text |
 | `unclosed-region` | error | the disable comment |
 | `long-paragraph` | warning | first line of a paragraph with more than 4 sentences |
 | `badge-count` | warning | the 8th badge |

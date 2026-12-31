@@ -481,7 +481,6 @@ export function lint(input, lexicon) {
   if (badges.length > 7) report(badges[7].start, 'badge-count', 'warning', `${badges.length} badges. Keep at most 7`);
 
   const tables = [...htmlTables(tags), ...scan.tables.filter((t) => !within(regions, t.start))];
-  const uncommented = mask(text, [...scan.comments, ...regions]);
   const htmlHeadings = [];
   let opener = null;
   for (const tag of tags) {
@@ -495,10 +494,6 @@ export function lint(input, lexicon) {
     ...htmlHeadings,
     ...scan.headings.filter((h) => !within(regions, h.start)),
   ];
-  for (const { start, content, contentEnd } of headings) {
-    const title = headingText(uncommented.slice(content, contentEnd));
-    if (/^(?:the )?(?:problem|solution)$/i.test(title)) report(start, 'problem-solution-heading', 'error', `"${title}" as a heading says nothing. Name what the section shows`);
-  }
 
   // Step 6
   let prose = mask(page, [...images, ...definitions]);
@@ -516,6 +511,11 @@ export function lint(input, lexicon) {
     ...elements(prose, 'del', true), ...elements(prose, 's', true),
   ];
   prose = mask(prose, struck);
+  const headingSource = mask(text, [...scan.comments, ...regions, ...struck]);
+  for (const { start, content, contentEnd } of headings) {
+    const title = headingText(headingSource.slice(content, contentEnd));
+    if (/^(?:the )?(?:problem|solution)$/i.test(title)) report(start, 'problem-solution-heading', 'error', `"${title}" as a heading says nothing. Name what the section shows`);
+  }
   prose = mask(prose, every(prose, /<(?:[a-z][a-z0-9+.-]*:[^\s<>]*|[^\s<>@]+@[^\s<>]+)>/gi));
   const proseTags = every(prose, TAGS);
   prose = mask(prose, proseTags);
