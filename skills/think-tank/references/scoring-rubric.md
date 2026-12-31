@@ -61,7 +61,8 @@ topics are on the repository page, not in the README. If it cannot be read, or a
 point, write `not checked` instead of a score or a pass.
 
 Then compute the total from the scored dimensions only: divide their weighted sum by the sum of their weights. Say next to the total
-how many of the seven were scored.
+how many of the seven were scored. If none could be scored, there is no total: the README does not count as scored, so try
+another candidate.
 
 ## Qualitative Dimensions
 
@@ -194,6 +195,8 @@ The limit, and which badges are useful: [badge-ecosystem.md](badge-ecosystem.md)
 
 ### Qualitative (weighted)
 
+Write `not checked` for a score that is missing, and compute the total as "What Was Not Checked" says.
+
 | Dimension | Score | Weight | Weighted |
 |-----------|-------|--------|----------|
 | Value Proposition | /10 | 20% | |
@@ -203,7 +206,7 @@ The limit, and which badges are useful: [badge-ecosystem.md](badge-ecosystem.md)
 | SEO Signals | /10 | 10% | |
 | Badge Quality | /10 | 10% | |
 | Maintenance | /10 | 10% | |
-| **TOTAL** (minus the word check) | | 100% | **/10** |
+| **TOTAL** (minus the word check) | [N] of 7 scored | 100% | **/10** |
 
 ### Patterns to Borrow
 1. [pattern]
