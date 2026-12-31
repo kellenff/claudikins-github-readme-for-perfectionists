@@ -482,9 +482,17 @@ export function lint(input, lexicon) {
 
   const tables = [...htmlTables(tags), ...scan.tables.filter((t) => !within(regions, t.start))];
   const uncommented = mask(text, [...scan.comments, ...regions]);
+  const htmlHeadings = [];
+  let opener = null;
+  for (const tag of tags) {
+    if (/^<h[1-6](?![A-Za-z0-9-])/i.test(tag.match[0])) opener ??= tag;
+    else if (opener && /^<\/h[1-6](?![A-Za-z0-9-])/i.test(tag.match[0])) {
+      htmlHeadings.push({ start: opener.start, end: tag.end, content: opener.end, contentEnd: tag.start });
+      opener = null;
+    }
+  }
   const headings = [
-    ...every(page, /<h[1-6](?![A-Za-z0-9-])[^>]*>([^]*?)<\/h[1-6]\s*>/gi)
-      .map(({ start, end, match }) => ({ start, end, content: start + match[0].indexOf('>') + 1, contentEnd: end - match[0].match(/<\/h\d\s*>$/i)[0].length })),
+    ...htmlHeadings,
     ...scan.headings.filter((h) => !within(regions, h.start)),
   ];
   for (const { start, content, contentEnd } of headings) {

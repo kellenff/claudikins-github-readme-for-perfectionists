@@ -40,6 +40,7 @@ describe('rules', () => {
     ['alt text present', '![Logo](a.png) ![`cli`](b.png) <img alt="Logo" src="a.png"> <img alt=Logo src=a.png> <img ALT=\'Logo\'>'],
     ['problem-solution-heading', '# Problem\n\n## The Problem\n\n### **Solution**:\n\n#### the solution! ####', '1 problem-solution-heading', '3 problem-solution-heading', '5 problem-solution-heading', '7 problem-solution-heading'],
     ['problem-solution-heading, setext, HTML, link and quote', 'Problem\n---\n\nThe Solution\n===\n\n<h2 align="center">\n  <b>Problem</b>\n</h2>\n\n## [Solution](#x)\n\n> ## Problem', '1 problem-solution-heading', '4 problem-solution-heading', '7 problem-solution-heading', '11 problem-solution-heading', '13 problem-solution-heading'],
+    ['problem-solution-heading, HTML attributes', '<h2 title="a > b">Problem</h2>\n\n<h2\n  id="x">Solution</h2 >\n\n<a title="<h2>Problem</h2>">X</a>', '1 problem-solution-heading', '3 problem-solution-heading'],
     ['headings that say more', '# Problem Details\n\n## Problems\n\n## Solving the Problem\n\nProblem. Solution.\n\n**Problem**'],
     ['unclosed-region', 'a\n\n<!-- grfp-lint-disable -->\n\nWe delve.', '3 unclosed-region', '5 banned-word'],
   ];
