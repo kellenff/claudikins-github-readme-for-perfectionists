@@ -42,6 +42,7 @@ describe('rules', () => {
     ['problem-solution-heading, setext, HTML, link and quote', 'Problem\n---\n\nThe Solution\n===\n\n<h2 align="center">\n  <b>Problem</b>\n</h2>\n\n## [Solution](#x)\n\n> ## Problem', '1 problem-solution-heading', '4 problem-solution-heading', '7 problem-solution-heading', '11 problem-solution-heading', '13 problem-solution-heading'],
     ['problem-solution-heading, HTML attributes', '<h2 title="a > b">Problem</h2>\n\n<h2\n  id="x">Solution</h2 >\n\n<a title="<h2>Problem</h2>">X</a>', '1 problem-solution-heading', '3 problem-solution-heading'],
     ['problem-solution-heading beside struck-through text', '## Problem ~~extra~~\n\n<h2>Problem <del>extra</del></h2>\n\n## ~~The~~ Solution ~x~\n\n## ~~Problem~~\n\n## Problem ~~a~~ solved', '1 problem-solution-heading', '3 problem-solution-heading', '5 problem-solution-heading'],
+    ['strikethrough ends with its block', '## Problem ~~extra\n## Details~~\n\n## Goal ~~a\n## Next ~~delve~~\n\n- one ~~x\n- delve y~~', '8 banned-word'],
     ['headings that say more', '# Problem Details\n\n## Problems\n\n## Solving the Problem\n\nProblem. Solution.\n\n**Problem**'],
     ['unclosed-region', 'a\n\n<!-- grfp-lint-disable -->\n\nWe delve.', '3 unclosed-region', '5 banned-word'],
   ];

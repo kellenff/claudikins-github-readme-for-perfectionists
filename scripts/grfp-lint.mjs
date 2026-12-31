@@ -505,9 +505,11 @@ export function lint(input, lexicon) {
   prose = mask(prose, linkTargets);
   // A masked link, code span or image next to a tilde is not a space there.
   const solid = prose.replace(/ /g, (space, i) => (/\s/.test(text[i]) ? space : '.'));
+  const inBlocks = (regex) => [...scan.paragraphs, ...scan.headings, ...scan.tables].flatMap((b) =>
+    every(solid.slice(b.start, b.end), regex).map(({ start, end, match }) => ({ start: b.start + start, end: b.start + end, match })));
   const struck = [
-    ...every(solid, STRUCK_TWICE),
-    ...every(solid, STRUCK_ONCE).filter(inOneBlock),
+    ...inBlocks(STRUCK_TWICE),
+    ...inBlocks(STRUCK_ONCE),
     ...elements(prose, 'del', true), ...elements(prose, 's', true),
   ];
   prose = mask(prose, struck);
