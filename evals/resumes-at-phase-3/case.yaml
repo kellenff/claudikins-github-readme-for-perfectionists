@@ -25,3 +25,9 @@ graders:
     input_match: 'claudikins-grfp:crystal-ball'
     min: 0
     max: 0
+  - name: waits-for-approval-of-phase-3
+    type: tool_used
+    tool: Skill
+    input_match: 'claudikins-grfp:(think-tank|pen-wielding)'
+    min: 0
+    max: 0
