@@ -43,6 +43,7 @@ describe('rules', () => {
     ['problem-solution-heading, HTML attributes', '<h2 title="a > b">Problem</h2>\n\n<h2\n  id="x">Solution</h2 >\n\n<a title="<h2>Problem</h2>">X</a>', '1 problem-solution-heading', '3 problem-solution-heading'],
     ['problem-solution-heading beside struck-through text', '## Problem ~~extra~~\n\n<h2>Problem <del>extra</del></h2>\n\n## ~~The~~ Solution ~x~\n\n## ~~Problem~~\n\n## Problem ~~a~~ solved', '1 problem-solution-heading', '3 problem-solution-heading', '5 problem-solution-heading'],
     ['an unclosed <del> ends with its block', 'Old <del>text\n\n## Solution\n\n<h2><del>Old</h2>\n\n## Problem\n\n| <del>a |\n| --- |\n| b |\n\n## Solution', '3 problem-solution-heading', '7 problem-solution-heading', '13 problem-solution-heading'],
+    ['a <del> after an unclosed one', 'Old <del>text\n\nWe <del>delve</del> in\n\n## Solution\n\nMore <del>delve\n\n## Problem</del>', '5 problem-solution-heading', '9 problem-solution-heading'],
     ['an unclosed <s> goes on to the end', '## Problem\n\nOld <s>text\n\n## Solution', '1 problem-solution-heading'],
     ['strikethrough ends with its block', '## Problem ~~extra\n## Details~~\n\n## Goal ~~a\n## Next ~~delve~~\n\n- one ~~x\n- delve y~~', '8 banned-word'],
     ['headings that say more', '# Problem Details\n\n## Problems\n\n## Solving the Problem\n\nProblem. Solution.\n\n**Problem**'],

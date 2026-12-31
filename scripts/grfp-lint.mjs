@@ -366,12 +366,14 @@ const elements = (text, name, open) => {
   const out = [];
   let depth = 0;
   let start;
+  let limit;
   for (const { start: at, end, match } of every(text, TAGS)) {
     if (match[0].match(/^<\/?([A-Za-z0-9-]+)/)[1].toLowerCase() !== name || match[0].endsWith('/>')) continue;
-    if (match[0][1] !== '/') { if (depth++ === 0) start = at; }
+    if (depth && at >= limit) { out.push({ start, end: limit }); depth = 0; }
+    if (match[0][1] !== '/') { if (depth++ === 0) { start = at; limit = open?.(at); } }
     else if (depth && --depth === 0) out.push({ start, end });
   }
-  if (depth && open) out.push({ start, end: open(start) });
+  if (depth && open) out.push({ start, end: limit });
   return out;
 };
 
