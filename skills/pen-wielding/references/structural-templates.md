@@ -96,7 +96,11 @@ qualifies.
 # Project Name
 
 > One sentence value proposition that filters your audience
+
+[Installation](#installation) | [Usage](#usage) | [Configuration](#configuration)
 ```
+
+Navigation is that one line of links to the main sections the README has. It is not the table of contents.
 
 ### Badges
 
