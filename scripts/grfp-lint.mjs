@@ -509,12 +509,19 @@ export function lint(input, lexicon) {
   const solid = prose.replace(/ /g, (space, i) => (/\s/.test(text[i]) ? space : '.'));
   const inBlocks = (regex) => [...scan.paragraphs, ...scan.headings, ...scan.tables].flatMap((b) =>
     every(solid.slice(b.start, b.end), regex).map(({ start, end, match }) => ({ start: b.start + start, end: b.start + end, match })));
+  // As in a browser: an unclosed <del> or <s> ends with its table cell. Elsewhere a <del> ends with the paragraph or heading
+  // around it, and an <s> goes on to the end of the page.
+  // shortcut: only cells of Markdown tables, and no other HTML element, end one. Use an HTML parser if that hides real errors.
+  const endAround = (blocks, at) => blocks.find((b) => b.start <= at && at < b.end)?.end;
+  const cellEnd = (at) => {
+    const tableEnd = endAround(scan.tables, at);
+    return tableEnd && at + prose.slice(at, tableEnd).search(/(?<!\\)\||\n|$/);
+  };
   const struck = [
     ...inBlocks(STRUCK_TWICE),
     ...inBlocks(STRUCK_ONCE),
-    // As in a browser: an unclosed <s> goes on to the end of the page, but a <del> ends with the paragraph, heading or table around it.
-    ...elements(prose, 'del', (at) => [...scan.paragraphs, ...headings, ...scan.tables].find((b) => b.start <= at && at < b.end)?.end ?? prose.length),
-    ...elements(prose, 's', () => prose.length),
+    ...elements(prose, 'del', (at) => cellEnd(at) ?? endAround([...scan.paragraphs, ...headings], at) ?? prose.length),
+    ...elements(prose, 's', (at) => cellEnd(at) ?? prose.length),
   ];
   prose = mask(prose, struck);
   const headingSource = mask(text, [...scan.comments, ...regions, ...struck]);

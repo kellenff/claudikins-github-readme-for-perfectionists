@@ -45,6 +45,7 @@ describe('rules', () => {
     ['an unclosed <del> ends with its block', 'Old <del>text\n\n## Solution\n\n<h2><del>Old</h2>\n\n## Problem\n\n| <del>a |\n| --- |\n| b |\n\n## Solution', '3 problem-solution-heading', '7 problem-solution-heading', '13 problem-solution-heading'],
     ['a <del> after an unclosed one', 'Old <del>text\n\nWe <del>delve</del> in\n\n## Solution\n\nMore <del>delve\n\n## Problem</del>', '5 problem-solution-heading', '9 problem-solution-heading'],
     ['an unclosed <s> goes on to the end', '## Problem\n\nOld <s>text\n\n## Solution', '1 problem-solution-heading'],
+    ['an unclosed <del> or <s> ends with its table cell', '| <del>a \\| delve | delve |\n| --- | --- |\n| <s>a | b |\n| delve | b |\n\n## Problem', '1 banned-word', '4 banned-word', '6 problem-solution-heading'],
     ['strikethrough ends with its block', '## Problem ~~extra\n## Details~~\n\n## Goal ~~a\n## Next ~~delve~~\n\n- one ~~x\n- delve y~~', '8 banned-word'],
     ['headings that say more', '# Problem Details\n\n## Problems\n\n## Solving the Problem\n\nProblem. Solution.\n\n**Problem**'],
     ['unclosed-region', 'a\n\n<!-- grfp-lint-disable -->\n\nWe delve.', '3 unclosed-region', '5 banned-word'],
