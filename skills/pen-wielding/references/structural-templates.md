@@ -76,7 +76,8 @@ the list whose primary friction is closest, and name that choice in the section 
 
 ## 1. Hero Section
 
-The top 600px (above the fold) must contain Identity and Value.
+The top 600px (above the fold) must contain Identity, Trust, Value and Navigation. Trust comes from the badges: leave it out when none
+qualifies.
 
 ### Standard Template
 
