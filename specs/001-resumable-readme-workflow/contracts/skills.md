@@ -89,8 +89,8 @@ could be scored counts as one that could not be opened. A dimension or word chec
    results.
 4. Save the draft with the whole save sequence, then act on any feedback from the hook.
 5. Note the draft's `cksum`. Compare the commands in the draft with *Commands* in `5-record.md`: add missing ones as `not-asked`, and remove those
-   that were taken out of the draft. Ask for the source of every number or comparison that
-   has none saved, or take it out. Then compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
+   that were taken out of the draft, but not one that was run to source a claim. Ask for the source of every number, benchmark,
+   compatibility claim or comparison that has none saved, or take it out. Then compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
    remove it if the author declines. Never add an exemption without agreement.
 6. Check: run the linter, fix the text until it exits 0, and set `checked` as in state.md.
 7. Ask which of the `not-asked` commands may run. Fix a failure and, with permission, run it again, or remove it, unless

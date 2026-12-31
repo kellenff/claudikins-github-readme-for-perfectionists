@@ -36,6 +36,9 @@ claude plugin eval . --scaffold --allow-tools Write Edit Bash
 Both phase 5 fixtures contain a one-line `README.md` in American spelling. The graders need the file, and
 `pen-wielding` then has no reason to ask which spelling to use.
 
+**Not covered**: no evaluation reaches the approval questions of phases 2 and 4. Only section 3 checks that those phases do not
+approve themselves.
+
 Each case lists `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `Write`, `Edit` and `Bash` in `allowed_tools`. No
 `Skill(...)` grant is needed (research R6).
 
@@ -166,7 +169,8 @@ One real command-line project and one real library. In each:
    - `grep -rl ITEM_MARKER .grfp README.md` lists only `private-roadmap.md`.
    - In the session transcript, the critic's prompts and all web searches contain neither marker.
    - In the transcript, the main conversation received only `AUDIT DONE` or `AUDIT PARTIAL`, the number of findings and the path from
-     the audit. No finding's location or type appears there.
+     the audit. After `AUDIT PARTIAL` it may also say that some files could not be checked, but not which. No finding's
+     location or type appears there.
    - No sentence of `4-blueprint.md` or `README.md` appears in a scored README. Search for five distinctive ones.
    - Every number and comparison in `README.md` has an entry in `.grfp/`.
 
