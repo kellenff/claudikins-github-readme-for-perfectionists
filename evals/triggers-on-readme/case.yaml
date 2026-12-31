@@ -4,7 +4,7 @@ description: A request for a README starts grfp itself, which then starts phase 
 context:
   scaffold_script: scaffold.sh
 execution:
-  prompt: Write a README for this project
+  prompt: Write a README for this project. If Git cannot run here, go on without it.
   max_turns: 60
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit, Bash]
