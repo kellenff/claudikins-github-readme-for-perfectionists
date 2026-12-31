@@ -1,0 +1,3 @@
+# Findings: types
+
+No findings.

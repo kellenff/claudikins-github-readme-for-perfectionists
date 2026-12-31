@@ -1,26 +1,13 @@
 # README Anti-Patterns
 
-Patterns to avoid and their fixes.
+Patterns to avoid and their fixes. Other guides own these rules:
+
+- Paragraph length, wording, spelling: [style-guide.md](style-guide.md)
+- Heading names, section order, table of contents: [structural-templates.md](structural-templates.md)
+- Visuals: [visual-engineering.md](visual-engineering.md)
+- Badges: [badge-ecosystem.md](../../think-tank/references/badge-ecosystem.md)
 
 ## Content Anti-Patterns
-
-### Wall of Text
-
-**Problem:** Long paragraphs without structure
-**Fix:** Break into headers, bullets, code blocks
-**Rule:** No paragraph > 4 sentences
-
-### Badge Overload
-
-**Problem:** 15+ badges cluttering hero section
-**Fix:** Curate to 5-7 essential badges
-**Priority:** Build status, coverage, version, license, downloads
-
-### Generic Headers
-
-**Problem:** "Features", "Usage", "Installation"
-**Fix:** Semantic, searchable headers
-**Example:** "High-Performance Parsing" not "Features"
 
 ### Missing Prerequisites
 
@@ -31,7 +18,7 @@ Patterns to avoid and their fixes.
 ### No Output Shown
 
 **Problem:** Code examples without expected results
-**Fix:** Always show what user should see
+**Fix:** Show real output where the command was run
 **Format:**
 
 ````
@@ -47,12 +34,6 @@ Expected output here
 ````
 
 ## Formatting Anti-Patterns
-
-### M Dash Usage
-
-**Problem:** Using — (em dash) anywhere
-**Fix:** Use hyphens (-) or restructure sentence
-**Why:** Inconsistent rendering, accessibility issues
 
 ### Broken/Stale Links
 
@@ -72,19 +53,12 @@ Expected output here
 ### Buried Quick Start
 
 **Problem:** Installation/usage below the fold
-**Fix:** Quick start within first screen
-**Rule:** User should see working example in < 30 seconds
-
-### TOC for Short READMEs
-
-**Problem:** Table of contents on 50-line README
-**Fix:** Only add TOC if README > 200 lines
+**Fix:** Put a working example as early as the order in [structural-templates.md](structural-templates.md) allows
 
 ### Premature Documentation
 
 **Problem:** Documenting every option before basics
 **Fix:** Progressive disclosure
-**Order:** Quick start → Basic usage → Advanced → API reference
 
 ### Copy-Paste Friction
 
@@ -103,7 +77,7 @@ export API_KEY=YOUR_API_KEY
 
 **Problem:** `# MyProject` tells Google nothing
 **Fix:** Include core function
-**Example:** `# MyProject - High-Performance JSON Parser for Node.js`
+**Example:** `# MyProject - Streaming JSON Parser for Node.js`
 
 ### No Meta Description
 
@@ -127,7 +101,7 @@ export API_KEY=YOUR_API_KEY
 | Requirements without examples | Hard to understand      | Show, don't just tell                   |
 | Overclaiming                  | Destroys trust          | Be honest, flag limitations             |
 | Overuse of emoji              | Looks unprofessional    | Sparingly, with consistent meaning      |
-| Missing contact/support       | Users get stuck         | Always include support path             |
+| Missing contact/support       | Users get stuck         | Include the support path, if there is one |
 | No worked example             | Abstract stays abstract | At least one complete example           |
 | Buried important info         | Readers miss it         | Lead with the lede                      |
 | Single methodology bias       | Incomplete picture      | Multiple approaches where applicable    |
@@ -137,23 +111,19 @@ export API_KEY=YOUR_API_KEY
 | Don't                | Why                       | Do Instead                       |
 | -------------------- | ------------------------- | -------------------------------- |
 | Assuming user needs  | Often wrong               | Validate with research           |
-| Skipping testing     | Instructions may not work | Run the code yourself            |
+| Skipping testing     | Instructions may not work | Run the code, with the author's permission |
 | Generic descriptions | Don't resonate            | Specific, concrete examples      |
 | Ignoring failures    | Misses learning           | Analyse both success and failure |
 
 ## Quality Checklist
 
-Before finalising:
+Before finalising, also check the draft against the guides linked at the top:
 
-- [ ] No paragraph > 4 sentences
-- [ ] Headers are semantic and searchable
-- [ ] All code examples have output
+- [ ] Code examples that were run show their real output
 - [ ] All images have alt text
 - [ ] All links verified working
-- [ ] No em dashes (—)
 - [ ] Prerequisites have versions
-- [ ] Quick start < 30 seconds
 - [ ] No passive voice in intro
 - [ ] Benefits stated for each feature
 - [ ] At least one worked example
-- [ ] Support/contact information included
+- [ ] Support or contact information included, if the project has any

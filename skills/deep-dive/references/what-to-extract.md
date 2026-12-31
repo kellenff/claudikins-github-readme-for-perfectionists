@@ -12,10 +12,11 @@
 - [ ] Check for `src/index.ts` with exports → **Library**
 - [ ] Check for `src/main.ts` or `app.ts` → **Application**
 - [ ] Check for `plugin.json` or `.claude-plugin/` → **Plugin**
-- [ ] Check for `src/server.ts` or API routes → **API/Server**
+- [ ] Check for `src/server.ts`, `app.py` or API routes → **API/Server**
 - [ ] Check for `Dockerfile` as sole focus → **Container**
 - [ ] Check `package.json` for `bin` field → **CLI Tool**
 - [ ] Check `package.json` for `main`/`exports` → **Library**
+- [ ] Check `package.json` for `scripts.start` → **Application**
 - [ ] Check `setup.py` for `console_scripts` → **Python CLI**
 - [ ] Check `Cargo.toml` for `[[bin]]` → **Rust CLI**
 
@@ -43,7 +44,7 @@
 
 ### Language Version Requirements
 
-- [ ] `engines` field in package.json
+- [ ] `engines` field in package.json (`node` and `npm`)
 - [ ] `requires-python` in pyproject.toml
 - [ ] `rust-version` in Cargo.toml
 - [ ] `.nvmrc` / `.node-version`
@@ -82,7 +83,6 @@
 ### Heavy Lifters (Top 5-7)
 
 - [ ] List the critical runtime dependencies
-- [ ] Note any with security implications
 - [ ] Note any that require special setup
 
 ### Dev Dependencies of Note
@@ -128,10 +128,10 @@
 
 ### Badge Sources
 
-- [ ] Build status badge available
-- [ ] Coverage badge available
-- [ ] Version/package badge available
-- [ ] License badge needed
+- [ ] Build status badge available (CI workflow)
+- [ ] Coverage badge available (`codecov/codecov-action`)
+- [ ] Version/package badge available (release workflow or package registry)
+- [ ] License badge available
 
 ---
 
@@ -189,7 +189,7 @@
 - [ ] Module-level docstrings
 - [ ] JSDoc on main exports
 - [ ] Existing README intro
-- [ ] CLI `--help` text
+- [ ] CLI `--help` text, or its source (`.name()`, `.description()`, `.version()` calls)
 - [ ] GitHub repo description
 - [ ] Comments in main entry file
 
@@ -200,39 +200,13 @@
 - [ ] Unique features
 - [ ] Target audience
 
-### Research Parameters Template
-
-Before writing, capture context:
-
-```markdown
-### Research Parameters
-
-**Subject**: [What we're documenting]
-**Target Audience**: [Primary readers - who is this for?]
-**Goal**: [What success looks like - what should readers be able to do?]
-**Constraints**: [Limitations, must-haves, must-avoids]
-**Sources**: [Where information came from]
-```
-
-### Insight-to-Action Linking
-
-Map findings to README sections:
-
-| Research Finding                | Section It Informs             |
-| ------------------------------- | ------------------------------ |
-| Target audience characteristics | "Who This Is For" section      |
-| Common user problems            | "Features" framing             |
-| Competitor gaps                 | "Why This Project" positioning |
-| User language patterns          | Terminology choices            |
-| Installation friction points    | Quick Start optimisation       |
-
 ---
 
-## 8. User Context (from Chat History)
+## 8. User Context (from prompt history)
 
-### If `~/.claude/history.jsonl` exists:
+### Only if the author agreed to the question in `deep-dive`:
 
-- [ ] Grep for project path
+- [ ] Read only the entries for this project
 - [ ] Look for "How do I..." patterns (knowledge gaps)
 - [ ] Look for "Error..." patterns (common pitfalls)
 - [ ] Look for "Why..." patterns (architectural decisions)
@@ -250,26 +224,41 @@ Map findings to README sections:
 
 ---
 
-## Output: Reality Report
+## Output template
 
-After checking all items, synthesise into:
+The body of `1-facts.md`, below its frontmatter. End every fact with its source and confidence, for example
+`(package.json:12, high)`. Write "none found" for an empty section instead of removing it,
+except for "User Context".
 
 ```markdown
-# Deep Dive Findings
+# Facts
 
 ## Project Overview
 
 - **Type:** [CLI/library/framework/plugin/app/API]
 - **Tech Stack:** [languages, frameworks]
-- **Value Proposition:** [1-2 sentence problem/solution]
-- **Entry Point:** [main file/command]
-- **Confidence:** [High/Medium/Low]
+- **Value Proposition:** [1-2 sentences: what it does and for whom]
 
 ## Dependencies
 
 - **Runtime:** [Node 18+, Python 3.10+, etc.]
 - **System:** [any system dependencies]
-- **Heavy Lifters:** [top 3-5 critical deps]
+- **Heavy Lifters:** [top 5-7 critical deps]
+- **Dev:** [dev dependencies of note]
+
+## Entry Points
+
+- [command, export or route]: [what it does]
+
+## CI
+
+- **Build:** [workflow files]
+- **Badge Sources:** [available CI/coverage/version]
+
+## Documentation State
+
+- **Existing:** [what exists]
+- **Missing:** [what's needed]
 
 ## Friction Report
 
@@ -278,26 +267,14 @@ After checking all items, synthesise into:
 - **Weirdness:** [any gotchas]
 - **Platform Limits:** [any constraints]
 
-## Documentation State
-
-- **Existing:** [what exists]
-- **Missing:** [what's needed]
-- **Badge Sources:** [available CI/coverage/version]
-
 ## User Context
 
-- **Common Struggles:** [from chat history]
-- **Decisions Made:** [key decisions]
+[Only if the author agreed to the use of prompt history. Otherwise leave out this section.]
 
-## Missing Information (Blockers)
+- **Common Struggles:** [themes in your own words, never a quote]
+- **Decisions Made:** [themes]
+
+## Missing Information
 
 - [ ] [anything you couldn't determine]
 ```
-
----
-
-## Handoff
-
-**Ask:** "Does this accurately represent the codebase? Any missing information?"
-
-**Then:** Proceed to `crystal-ball` to predict what this project COULD become.

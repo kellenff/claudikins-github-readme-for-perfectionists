@@ -8,7 +8,7 @@
 
 A public roadmap serves multiple functions:
 
-1. **Defines Scope** - Empowers maintainers to reject off-vision requests
+1. **Defines Scope** - Lets maintainers reject off-vision requests
 2. **Builds Trust** - Enterprise adopters need confidence before committing
 3. **Attracts Contributors** - Shows where help is needed
 4. **Manages Expectations** - Prevents "when will X ship?" burnout
@@ -145,7 +145,7 @@ Mature projects roadmap their debt, not just features.
 ```markdown
 ## Q1 2026 Goals
 
-### Features
+### New
 - New caching layer
 - Plugin API v2
 
@@ -162,7 +162,7 @@ Mature projects roadmap their debt, not just features.
 ```markdown
 ## Known Limitations
 
-- Large files (>10MB) may be slow - optimisation planned for v2.1
+- [Known limit, with its source] - [what is planned, only if it is a public roadmap item]
 - Windows ARM support experimental - please report issues
 ```
 
@@ -213,7 +213,7 @@ Explicitly state what the project will NOT do. This builds trust and prevents sc
 | Single-threaded | By design for simplicity | Use [Other Tool] for parallelism |
 ```
 
-**Effect:** Empowers maintainers to reject off-vision requests without personal conflict. Users self-select out if project doesn't fit their needs.
+**Effect:** Lets maintainers reject off-vision requests without personal conflict. Users self-select out if project doesn't fit their needs.
 
 ---
 
@@ -250,8 +250,8 @@ We'd appreciate contributions in these areas:
 ## Community Priorities
 
 Focusing on highly-upvoted issues this quarter:
-- #1234 - Feature X (500+ reactions)
-- #5678 - Bug Y (300+ reactions)
+- #1234 - Feature X ([N] reactions)
+- #5678 - Bug Y ([N] reactions)
 ```
 
 **Effect:** Incentivises engagement, creates feedback loop.
@@ -359,9 +359,9 @@ See [MIGRATION.md](./MIGRATION.md) for upgrade path.
 ```markdown
 ## Status: Active
 
-- Bug fixes: Within 1 week
-- Security: Within 48 hours
-- Features: Reviewed quarterly
+- Bug fixes: [time the author commits to]
+- Security: [time the author commits to]
+- Features: [how often they are reviewed]
 ```
 
 ### Maintenance Mode
@@ -383,6 +383,8 @@ Unable to maintain actively. Interested? Open an issue.
 ---
 
 ## Implementation Checklist
+
+Only when there are public roadmap items:
 
 - [ ] Roadmap accessible within one click from README
 - [ ] Status legend defined explicitly

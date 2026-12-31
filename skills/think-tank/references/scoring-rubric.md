@@ -30,8 +30,8 @@ Detailed criteria for evaluating README quality.
 
 | TTJ | Assessment | Example |
 |-----|------------|---------|
-| 1 | Excellent | `npx create-app` |
-| 2-3 | Good | clone, install, run |
+| 1-2 | Excellent | `npx create-app` |
+| 3 | Good | clone, install, run |
 | 4-5 | Acceptable | clone, install, configure, build, run |
 | 6+ | Poor | Complex setup required |
 
@@ -46,18 +46,24 @@ Detailed criteria for evaluating README quality.
 
 ### Visual Density
 
-**Rule:** At least 1 visual element per 300 words of prose.
+Use the target and the list of visuals in [visual-engineering.md](../../pen-wielding/references/visual-engineering.md).
 
-| Visual Type | Counts As |
-|-------------|-----------|
-| Code block | 1 visual |
-| Diagram (Mermaid) | 1 visual |
-| GIF/Video | 1 visual |
-| Screenshot | 1 visual |
-| Table | 1 visual |
-| Collapsible section | 0.5 visual |
+### Word Check
 
-**Check:** Count words between visuals. If >600, add visual break.
+Look in the description and introduction for every word in [lexicon.json](../../pen-wielding/references/lexicon.json), in all
+its forms. If any appears there, **deduct 2 points** from the total. Popular documentation can still be lazy, and it should
+not be copied.
+
+## What Was Not Checked
+
+Score a dimension, and pass the word check, only from data that you fetched. Look for the missing data first: maintenance signals and
+topics are on the repository page, not in the README. If it cannot be read, or an answer is only a summary that does not settle the
+point, write `not checked` instead of a score or a pass.
+
+Then compute the total from the scored dimensions only: divide their weighted sum by the sum of their weights. Say next to the total
+how many of the seven were scored. If none could be scored, there is no total. Open the README again in
+another way, such as its raw address. If that settles nothing either, it counts as a README that could not be opened, and
+`think-tank` tries another candidate.
 
 ## Qualitative Dimensions
 
@@ -65,15 +71,14 @@ Detailed criteria for evaluating README quality.
 
 | Score | Criteria |
 |-------|----------|
-| 9-10 | Problem and solution crystal clear in first paragraph |
+| 9-10 | What it does, and which need it meets, clear in the first paragraph |
 | 7-8 | Clear value, but requires reading 2-3 paragraphs |
 | 5-6 | Value present but buried or vague |
 | 3-4 | Describes what, not why |
 | 1-2 | No clear value proposition |
 
 **Checklist:**
-- [ ] States problem in first sentence
-- [ ] States solution in second sentence
+- [ ] First two sentences say which need it meets and how
 - [ ] Differentiator obvious within 30 seconds
 - [ ] Target audience clear
 
@@ -115,14 +120,14 @@ Detailed criteria for evaluating README quality.
 
 | Score | Criteria |
 |-------|----------|
-| 9-10 | Logical flow, TOC, scannable, well-organised |
+| 9-10 | Logical flow, scannable, well-organised |
 | 7-8 | Good structure, minor improvements possible |
 | 5-6 | Acceptable but could be cleaner |
 | 3-4 | Hard to navigate, missing sections |
 | 1-2 | Chaotic, no clear structure |
 
 **Checklist:**
-- [ ] Table of Contents (if >200 lines)
+- [ ] Table of contents where [structural-templates.md](../../pen-wielding/references/structural-templates.md) requires one
 - [ ] Logical section order
 - [ ] Consistent header hierarchy
 - [ ] Collapsible sections for long content
@@ -132,7 +137,7 @@ Detailed criteria for evaluating README quality.
 
 | Score | Criteria |
 |-------|----------|
-| 9-10 | Keywords in title, semantic headers, topics tagged |
+| 9-10 | Keywords in title and headings, topics tagged |
 | 7-8 | Good SEO, minor gaps |
 | 5-6 | Basic SEO present |
 | 3-4 | Poor keyword usage |
@@ -141,7 +146,7 @@ Detailed criteria for evaluating README quality.
 **Checklist:**
 - [ ] Repo name contains primary keyword
 - [ ] H1 contains core function (not just project name)
-- [ ] Headers are semantic (not generic "Features")
+- [ ] Headings follow [structural-templates.md](../../pen-wielding/references/structural-templates.md)
 - [ ] Alt text on images (searchable)
 - [ ] GitHub Topics tagged comprehensively
 
@@ -149,19 +154,14 @@ Detailed criteria for evaluating README quality.
 
 | Score | Criteria |
 |-------|----------|
-| 9-10 | 5-7 informative badges, consistent style |
-| 7-8 | Good badges, minor issues |
-| 5-6 | Badges present but cluttered or sparse |
-| 3-4 | Few badges or overloaded |
-| 1-2 | No badges or all broken |
+| 10 | No badges |
+| 9-10 | Badges within the limit, each true and useful, in one style |
+| 7-8 | All true and useful, but mixed styles |
+| 5-6 | Some add nothing |
+| 3-4 | Over the limit, or most add nothing |
+| 1-2 | Any badge is broken or false |
 
-**Checklist:**
-- [ ] Build status present
-- [ ] Version/package badge
-- [ ] License badge
-- [ ] 5-7 total (not more)
-- [ ] Consistent style (all flat-square, etc.)
-- [ ] All badges functional
+The limit, and which badges are useful: [badge-ecosystem.md](badge-ecosystem.md).
 
 ### 7. Maintenance Signals (10%)
 
@@ -191,10 +191,12 @@ Detailed criteria for evaluating README quality.
 ### Quantitative
 - Flesch-Kincaid Grade: [X]
 - Time to Joy: [X commands]
-- Visual Density: [X visuals per 300 words]
+- Visual Density: [X words per visual]
 - Badge Count: [X]
 
 ### Qualitative (weighted)
+
+Write `not checked` for a score that is missing, and compute the total as "What Was Not Checked" says.
 
 | Dimension | Score | Weight | Weighted |
 |-----------|-------|--------|----------|
@@ -205,7 +207,7 @@ Detailed criteria for evaluating README quality.
 | SEO Signals | /10 | 10% | |
 | Badge Quality | /10 | 10% | |
 | Maintenance | /10 | 10% | |
-| **TOTAL** | | 100% | **/10** |
+| **TOTAL** (minus the word check) | [N] of 7 scored | 100% | **/10** |
 
 ### Patterns to Borrow
 1. [pattern]

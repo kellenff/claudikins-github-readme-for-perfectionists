@@ -108,7 +108,9 @@ Best for:
 
 ## Visual Density Rule
 
-**Target:** 1 visual per 300 words
+**Target:** 1 visual per 300 words. The style checker warns only above 600 words without one.
+
+A code block, a table, a diagram, a screenshot or a GIF is a visual. A badge, inline code or a collapsible section is not.
 
 If a section exceeds 300 words without a visual:
 
@@ -161,26 +163,6 @@ Metric  [====================] 100%
 - Showing completion percentage
 - Comparing multiple metrics visually
 - README badges are overkill
-
-### Progress Funnel
-
-For showing conversion or stage progression:
-
-```
-Stage 1  [XXXXXXXXXX] 1,000  (100%)
-              |
-Stage 2  [XXXXXXX   ]   700  (70%)
-              |
-Stage 3  [XXXX      ]   400  (40%)
-              |
-Stage 4  [XX        ]   200  (20%)
-```
-
-**Use when:**
-
-- Showing user journey
-- Documenting conversion rates
-- Explaining pipeline stages
 
 ### Priority Indicators
 

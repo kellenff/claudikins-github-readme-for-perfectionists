@@ -1,0 +1,77 @@
+[
+  {
+    "word": "Delve",
+    "forms": ["delve", "delves", "delved", "delving"],
+    "replacements": ["Analyze", "Investigate", "Query", "Check"]
+  },
+  {
+    "word": "Tapestry",
+    "forms": ["tapestry", "tapestries"],
+    "replacements": ["Network", "Stack", "System", "Graph"]
+  },
+  {
+    "word": "Seamless",
+    "forms": ["seamless", "seamlessly", "seamlessness"],
+    "replacements": ["Compatible", "Integrated", "Automated"]
+  },
+  {
+    "word": "Unleash",
+    "forms": ["unleash", "unleashes", "unleashed", "unleashing"],
+    "replacements": ["Execute", "Run", "Enable", "Start"]
+  },
+  {
+    "word": "Elevate",
+    "forms": ["elevate", "elevates", "elevated", "elevating"],
+    "replacements": ["Improve", "Optimize"]
+  },
+  {
+    "word": "Landscape",
+    "forms": ["landscape", "landscapes", "landscaped", "landscaping"],
+    "replacements": ["Delete the sentence"]
+  },
+  {
+    "word": "Testament",
+    "forms": ["testament", "testaments"],
+    "replacements": ["Proof", "Demonstration", "Example"]
+  },
+  {
+    "word": "Foster",
+    "forms": ["foster", "fosters", "fostered", "fostering"],
+    "replacements": ["Encourage", "Allow", "Enable"]
+  },
+  {
+    "word": "Spearhead",
+    "forms": ["spearhead", "spearheads", "spearheaded", "spearheading"],
+    "replacements": ["Lead", "Direct", "First to implement"]
+  },
+  {
+    "word": "Game-changer",
+    "forms": ["game-changer", "game-changers", "game-changing"],
+    "replacements": ["Solves [specific problem]"]
+  },
+  {
+    "word": "Robust",
+    "forms": ["robust", "robustly", "robustness"],
+    "replacements": ["Fault-tolerant", "Atomic", "Idempotent"]
+  },
+  {
+    "word": "Navigating",
+    "forms": ["navigating", "navigate", "navigates", "navigated"],
+    "replacements": ["Using", "Working with", "Handling"]
+  },
+  {
+    "word": "Leverage",
+    "forms": ["leverage", "leverages", "leveraged", "leveraging"],
+    "replacements": ["Use", "Apply", "Employ"]
+  },
+  {
+    "word": "Cutting-edge",
+    "forms": ["cutting-edge"],
+    "replacements": ["Modern", "Current"]
+  },
+  {
+    "word": "Empower",
+    "forms": ["empower", "empowers", "empowered", "empowering"],
+    "replacements": ["Allow", "Enable", "Let"]
+  }
+]

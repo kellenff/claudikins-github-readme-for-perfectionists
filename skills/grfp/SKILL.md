@@ -1,64 +1,37 @@
 ---
 name: grfp
-description: "Use when creating or updating a README. It enforces the 5-step 'Anti-Slop' pipeline and triggers the correct sub-skill for the current phase."
+description: "Use when the user asks to write, rewrite or resume a project README. Not for other documentation. Runs the five GRFP phases in order, one approved result at a time, and resumes from saved progress."
+argument-hint: "[--status | --resume | --restart]"
 ---
 
-# README Pipeline Orchestrator
+Project root: ${CLAUDE_PROJECT_DIR}
+Plugin root: ${CLAUDE_PLUGIN_ROOT}
 
-**Goal:** Manage the lifecycle of README generation. Ensure no steps are skipped.
+# GRFP
 
-## The 5-Phase Pipeline
+**Goal:** find the phase that comes next and start it. The phases do the work, and the author approves each result.
 
-You MUST execute these phases in order. Do not skip to drafting until research is complete.
+| Phase | Skill | Result |
+| --- | --- | --- |
+| 1 | `claudikins-grfp:deep-dive` | facts |
+| 2 | `claudikins-grfp:crystal-ball` | roadmap |
+| 3 | `claudikins-grfp:brain-jam` | angle |
+| 4 | `claudikins-grfp:think-tank` | section plan |
+| 5 | `claudikins-grfp:pen-wielding` | README |
 
-1. **Discovery:** `deep-dive` (Get the Facts)
-2. **Audit:** `crystal-ball` (Get the Roadmap)
-3. **Strategy:** `brain-jam` (Get the Voice)
-4. **Research:** `think-tank` (Get the Patterns)
-5. **Execution:** `pen-wielding` (Write the Artifact)
+## Every time this skill runs
 
-## Workflow Logic (The State Machine)
+1. Read `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/state.md` and `${CLAUDE_PLUGIN_ROOT}/skills/grfp/references/privacy.md`. If a read is refused, name that
+   file and stop.
+2. Handle the argument as its section "Arguments to `grfp`" says. `--status` ends here.
+3. Read the saved results from disk, even if this conversation already mentions them.
+4. Do the check in its section "Commit warning". If it asks something, stop and wait for the answer. If the author
+   accepts a refresh or asks to re-run a phase, that phase is the choice: skip step 5.
+5. Otherwise choose the phase with "Choosing the next phase". Tell the author in one line which phase starts and why. If its result
+   is damaged, name the file and the read error, or the missing or invalid field.
+6. Call that phase's skill with the Skill tool and `--from-grfp`, plus `--rerun` or `--rerun <commit>` where `state.md`
+   says so. Do this for a waiting draft too.
 
-**Before acting, checks the current context to decide which skill to trigger.**
+The phase then talks to the author. When its result is approved, it calls this skill again, which starts at step 1.
 
-### Phase 1: Missing Facts?
-
-*Condition:* If you do not have a **"Reality Report"** (from Deep Dive) in the chat history...
-
-*Action:* **Invoke `deep-dive` immediately.**
-
-*Do not ask:* "Shall we start?" Just start.
-
-### Phase 2: Missing Roadmap?
-
-*Condition:* If you have the Reality Report, but lack a **"Roadmap & Future Improvements"** table...
-
-*Action:* **Invoke `crystal-ball` immediately.**
-
-### Phase 3: Missing Voice?
-
-*Condition:* If you have Facts + Roadmap, but have not agreed on an **"Angle"** (Deep Tech vs. Pragmatist)...
-
-*Action:* **Invoke `brain-jam` immediately.**
-
-### Phase 4: Missing Patterns?
-
-*Condition:* If you have the Angle, but lack a **"Research Results"** audit of similar repos...
-
-*Action:* **Invoke `think-tank` immediately.**
-
-### Phase 5: Ready to Write?
-
-*Condition:* If you have Facts + Roadmap + Angle + Patterns...
-
-*Action:* **Invoke `pen-wielding` to generate the final artifact.**
-
-## Handling Handoffs
-
-When a sub-skill completes (e.g., `deep-dive` finishes), do not stop.
-
-1. **Review the output.**
-2. **Check the Pipeline Logic** above.
-3. **Trigger the next skill** in the chain automatically.
-
-*Example:* "Deep Dive is complete. I see the Reality Report. Moving to Phase 2: Invoking `crystal-ball`..."
+This skill never shows a phase's result, asks its approval question or changes a status.
