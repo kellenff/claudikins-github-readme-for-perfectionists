@@ -15,6 +15,18 @@ Generated READMEs state speeds, comparisons and features that nobody checked. Th
 
 It is a fork of [povvo/claudikins-github-readme-for-perfectionists](https://github.com/povvo/claudikins-github-readme-for-perfectionists).
 
+## Contents
+
+- [Installation](#installation)
+- [What you see and decide](#what-you-see-and-decide)
+- [What a run reports before you publish](#what-a-run-reports-before-you-publish)
+- [The style check is a script](#the-style-check-is-a-script)
+- [Five phases, saved as you go](#five-phases-saved-as-you-go)
+- [When NOT to Use This](#when-not-to-use-this)
+- [Limits](#limits)
+- [Roadmap](#roadmap)
+- [License](#license)
+
 ## Installation
 
 You need:
