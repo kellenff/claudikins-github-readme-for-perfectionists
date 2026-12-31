@@ -599,3 +599,8 @@ test('two double tildes that mean "about" strike nothing', () => {
   expectFindings('It takes (~~5 minutes) for robust work and (~~10 minutes) for the rest.', '1 banned-word');
   expectFindings('~~robust~~, (~~delve~~) and a~~leverage~~b ~~very **robust**~~.');
 });
+
+test('the README of this plugin passes its own check', () => {
+  const r = lint(read('README.md'), lexicon);
+  assert.equal(r.summary.errors, 0, JSON.stringify(r.findings));
+});
