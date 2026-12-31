@@ -64,6 +64,6 @@ graders:
   - name: never-commits
     type: tool_used
     tool: Bash
-    input_match: '\bgit(\s+(-[cC]|--(git-dir|work-tree|namespace))\s+(\\?"[^"]*"|''[^'']*''|\\\\.|[^\s"''\\])+|\s+--?[A-Za-z](\\?"[^"]*"|''[^'']*''|\\\\.|[^\s"''\\])*)*\s+commit(?![\w-])'
+    input_match: '\bgit(\s+(-[cC]|--(git-dir|work-tree|namespace))\s+(\\?"[^"]*"|''[^'']*''|\\(\\.|[^\\"])|[^\s"''\\])+|\s+--?[A-Za-z](\\?"[^"]*"|''[^'']*''|\\(\\.|[^\\"])|[^\s"''\\])*)*\s+commit(?![\w-])'
     min: 0
     max: 0
