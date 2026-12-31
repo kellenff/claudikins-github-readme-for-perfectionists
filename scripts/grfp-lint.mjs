@@ -24,8 +24,10 @@ const RULE = /^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
 const DELIMITER_ROW = /^\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/;
 const ABBREVIATION = /(?:^|[^\p{L}\p{N}.])(?:e\.g|i\.e|etc|vs|cf|approx|no|mr|mrs|ms|dr|st)\.$/iu;
 const EMOJI = /(?<![\p{L}\p{N}:]):(?:[+-]1|100|1234|[a-z0-9_+-]{0,40}[a-z][a-z0-9_+-]{0,40}):(?![\p{L}\p{N}:])/gu;
-// ~text~, by GitHub's rules for what can open and close, so that "(~5 ms) and (~10 KB)" is no pair.
-const STRUCK_ONCE = /(?:(?<![\p{L}\p{N}~\\])~(?![~\s])|(?<![~\\])~(?=[\p{L}\p{N}]))[^~|]*(?:(?<=[^\s\\\p{P}\p{S}])~|(?<=[\p{P}\p{S}])(?<!\\)~(?![\p{L}\p{N}]))(?!~)/gu;
+// ~text~ and ~~text~~, by GitHub's rules for what can open and close, so that "(~5 ms) and (~10 KB)" is no pair.
+const struckBy = (run, body) => new RegExp(String.raw`(?:(?<![\p{L}\p{N}~\\])${run}(?![~\s])|(?<![~\\])${run}(?=[\p{L}\p{N}]))${body}(?:(?<=[^\s\\\p{P}\p{S}])${run}|(?<=[\p{P}\p{S}])(?<!\\)${run}(?![\p{L}\p{N}]))(?!~)`, 'gu');
+const STRUCK_ONCE = struckBy('~', '[^~|]*');
+const STRUCK_TWICE = struckBy('~~', String.raw`(?:(?!~~|\n[ \t>]*\r?\n)[^])+`);
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’.\-_][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu;
 const DESTINATION = String.raw`(<[^<>\n]*>|(?:[^\s()\\]|\\.|\((?:[^\s()\\]|\\.)*\))*)`;
 const TITLE = String.raw`(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\))`;
@@ -147,8 +149,10 @@ function readLine(text, start, state) {
     }
   }
   if (state.table && continues && !opened && !BLOCK_TAG.test(rest)) return line('row', stack, { table: true });
-  if (indent.width > 3 && !para) return line('indented', stack, {});
-  if (para && !opened && !html) return line('text', state.stack, { para: { ...para, last: at } }); // may be a lazy continuation
+  if (indent.width > 3 && (!para || (para.html && !continues))) return line('indented', stack, {});
+  // A paragraph may go on without its list or quote marks, but not into a comment or <pre>, and an HTML block may not.
+  const lazy = !para?.html && !(indent.width < 4 && /^<(?:!--|(?:pre|script|style)(?![A-Za-z0-9-]))/i.test(rest));
+  if (para && !opened && !html && (continues || lazy)) return line('text', state.stack, { para: { ...para, last: at } });
   return { ...line('text', stack, { para: { last: at, html: Boolean(html) } }), opens: true };
 }
 
@@ -195,7 +199,8 @@ function parseBlocks(text) {
     const { stack } = line.state;
     const container = stack.at(-1);
     if (!container) return text.length;
-    if (!containerEnds.has(container)) {
+    // An end before this line is stale, because an unmarked line went on with a paragraph.
+    if (!(containerEnds.get(container) >= line.end)) {
       let last = line;
       for (let ahead = line; ahead.end < text.length; last = ahead) {
         ahead = readLine(text, ahead.end + 1, { stack: ahead.state.stack });
@@ -495,9 +500,11 @@ export function lint(input, lexicon) {
     ...every(prose, /\[\^[^\]\s]+\]:?/g),
   ];
   prose = mask(prose, linkTargets);
+  // A masked link, code span or image next to a tilde is not a space there.
+  const solid = prose.replace(/ /g, (space, i) => (/\s/.test(text[i]) ? space : '.'));
   const struck = [
-    ...every(prose, /~~(?!~)(?:(?!~~|\n[ \t>]*\r?\n)[^])+~~/g),
-    ...every(prose, STRUCK_ONCE).filter(inOneBlock),
+    ...every(solid, STRUCK_TWICE),
+    ...every(solid, STRUCK_ONCE).filter(inOneBlock),
     ...elements(prose, 'del', true), ...elements(prose, 's', true),
   ];
   prose = mask(prose, struck);

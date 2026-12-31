@@ -568,3 +568,34 @@ describe('hook', () => {
     assert.deepEqual([r.status, r.stdout, r.stderr], [0, '', '']);
   });
 });
+
+describe('comments and elements directly after a list item or quote', () => {
+  // The scan used to go back to the start of the comment, until Node.js ran out of memory.
+  const once = [
+    '- <!-- a -->\n  b\n<!-- robust -->\n\ndelve', '- <!-- a -->\n\n  b\n<!-- robust -->\ndelve', '> <!-- a -->\n> b\n<!-- robust -->\ndelve',
+    '- <pre>x</pre>\n  b\n<!-- robust -->\ndelve', '- <pre>\n<!-- robust -->\ndelve',
+  ];
+  for (const text of once) test(`ends: ${JSON.stringify(text)}`, () => expectFindings(text, `${text.split('\n').length} banned-word`));
+  const hidden = [
+    '- a\n<!-- robust\n\n## Problem\n\ndelve\n-->\n\nleverage', '> a\n<!-- robust\n\ndelve -->\n\nleverage',
+    '- a\n<pre>\ndelve\n\nrobust\n</pre>\n\nleverage', '- a\n<script>\ndelve\n\nrobust\n</script>\n\nleverage', '- a\n<style>\n\nrobust\n</style>\n\nleverage',
+  ];
+  for (const text of hidden) test(`hides: ${JSON.stringify(text)}`, () => expectFindings(text, `${text.split('\n').length} banned-word`));
+  test('a comment or <pre> after an unmarked line is hidden to its end', () => {
+    for (const [open, close] of [['<!--', '-->'], ['<pre>', '</pre>']])
+      expectFindings(`- <!-- a -->\n  b\nc\n\n  ${open}\n  delve — more\n  ${close}\n\nrobust`, '9 banned-word');
+  });
+  test('an indented line after an HTML block in a quote is code', () => expectFindings('> <details>\n    <pre>\n\nrobust', '4 banned-word'));
+  test('text that goes on without the list mark is still one paragraph', () => expectFindings('- a game\nchanger', '1 banned-word'));
+});
+
+test('strikethrough can begin or end with a link, code or an image', () => {
+  for (const text of ['~~[robust](https://x.y)~~ a', '~~robust `a`~~ b', '~~`a` robust~~ b', '~~a [robust][r]~~\n\n[r]: https://x.y', '~~robust ![x](a.png)~~', '~robust `a`~', '| a |\n| --- |\n| ~~`a` robust~~ |'])
+    expectFindings(text);
+});
+
+test('two double tildes that mean "about" strike nothing', () => {
+  expectFindings('about ~~5 min of robust work and ~~10 min of rest', '1 banned-word');
+  expectFindings('It takes (~~5 minutes) for robust work and (~~10 minutes) for the rest.', '1 banned-word');
+  expectFindings('~~robust~~, (~~delve~~) and a~~leverage~~b ~~very **robust**~~.');
+});
