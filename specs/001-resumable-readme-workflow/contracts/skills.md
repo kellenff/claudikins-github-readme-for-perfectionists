@@ -70,6 +70,9 @@ For approval, follow the phase 2 steps in [state.md](./state.md): unmarked items
 3. If it cannot be loaded or the agent cannot be continued, start a new `voice-critic` with the briefing and the full
    transcript so far. Rounds already held still count.
 
+If a critic cannot be started, or its reply is empty or an error, it starts a new one once. If that fails too, it shows the
+error and asks whether to try again; if not, it stops without saving a draft.
+
 Then it saves the debate and three angles as a draft before asking. The chosen
 angle, strongest objection and its effect are added when the author chooses, in the write that sets `approved`.
 

@@ -60,7 +60,11 @@ Go on after round 3 while the critic's strongest objection has neither been answ
 3. If it cannot be loaded, or the agent cannot be continued, start a new `claudikins-grfp:voice-critic` with the briefing and
    the full transcript so far. Rounds already held still count.
 
-Never write the critic's part yourself.
+If a critic cannot be started, or its reply is empty or an error, start a new one once, as in step 3. If that fails too, show the
+error, say that the debate is not finished and that nothing from this phase is saved yet, and ask whether to try again. Then stop
+and wait. If the author does not want to, stop without saving a draft.
+
+Never write the critic's part yourself, and never go on with fewer than three rounds.
 
 ### 4. Save
 
