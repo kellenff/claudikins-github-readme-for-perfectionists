@@ -182,7 +182,7 @@ plugin's entry points and start a run.
 - **FR-014**: Every number, benchmark, compatibility claim and comparison in a README MUST trace to a saved entry that cites a file and line, command output, a web address or the author's own statement. Without a source, the workflow MUST ask the author or omit the claim. Evidence gathered during phase 5 MUST be saved in that phase's record, without changing earlier approved results.
 - **FR-015**: Writing rules MUST NOT require a metric where none is sourced.
 - **FR-016**: Every command the README shows as runnable MUST either be run, with the author's permission, or be reported as not run. A command that fails MUST be corrected and run again with permission, or removed, unless the author chooses to keep it. Commands not run, and failed commands the author kept, MUST be saved in the phase 5 record with that status and listed both when approval is requested and in the final summary.
-- **FR-017**: Security findings MUST be saved only in a private findings file, and a secret's value MUST never be recorded. The author MUST be told only how many findings there are and where to read them. Finding details MUST NOT enter the conversation that later phases run in. Outside the security audit, no phase may open files meant to hold secrets, such as `.env` files or private keys. If any other file shows a secret's value, the workflow MUST NOT repeat it in a reply, save it or pass it to an assistant or outside service.
+- **FR-017**: Security findings MUST be saved only in a private findings file, and a secret's value MUST never be recorded. The author MUST be told only how many findings there are, where to read them, and whether any file could not be checked, without naming it. Finding details MUST NOT enter the conversation that later phases run in. Outside the security audit, no phase may open files meant to hold secrets, such as `.env` files or private keys. If any other file shows a secret's value, the workflow MUST NOT repeat it in a reply, save it or pass it to an assistant or outside service.
 - **FR-018**: No phase after `crystal-ball`, and no assistant it uses, may read the private findings or repeat them from any source, including earlier conversation.
 - **FR-019**: Only roadmap items the author marked public may be used after `crystal-ball`. Every other item counts as not public, and MUST NOT appear in a later result, the critic's briefing, a web search or the README.
 - **FR-020**: Prompt history MUST be read only after the author agrees to a question that names the file. Use MUST be limited to the current project, and only themes may be stored, not quotes.
@@ -236,7 +236,7 @@ plugin's entry points and start a run.
   - The fake secret is in a source file that `deep-dive` reads.
   - Phases 2 and 3 run in the same conversation, so the quit happens elsewhere.
   - The private findings file records the secret's location and type, but not its value.
-  - The security audit adds only the number of findings and where to read them to the conversation.
+  - The security audit adds only the number of findings, where to read them and whether any file could not be checked to the conversation.
 
 ### Key Entities
 

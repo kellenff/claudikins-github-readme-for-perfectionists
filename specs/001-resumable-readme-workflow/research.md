@@ -38,7 +38,7 @@ a throwaway plugin. "Documented" means read in the Claude Code docs, partly thro
 - **Decision**: add `agents/security-auditor.md` with `Read, Grep, Glob, Write`. It writes
   `.grfp/private-findings.new.md`, whose first line is `findings: N`, and replies only `AUDIT DONE`, or `AUDIT PARTIAL` if it could not check every file.
   `crystal-ball` extracts only the digits on line 1, never opens the file, and renames it to
-  `private-findings.md` only after a complete audit. A failed re-run therefore cannot pass off an old count as new.
+  `private-findings.md` only when the audit finished, completely or in part. A failed re-run therefore cannot pass off an old count as new.
 - **Rationale**: Tested. The planted key was found and recorded by location and type. Its value appeared
   once in the stream, inside the agent's own read, and not in the main conversation or the file.
 - **Limit**: the agent's reply is still model output. FR-046's release runs check it.
