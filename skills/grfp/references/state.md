@@ -235,10 +235,11 @@ showing anything. The answer covers every revision until the skill ends. An olde
   that the commit of that result is not known, so changes since then cannot be ruled out.
 - If `declined-commits` exists but cannot be read, and the answer decides whether to warn, name the file and the error, and
   stop until the author has restored access or deleted it. `--status` shows the error without stopping.
-- Consider only the results up to and including the first phase that is not `approved`. That phase runs next in any case, and
-  saving its draft makes the later results `outdated`, so do not name them, offer them or let the author pick them here. If
-  no such result is left, do not warn, ask or record anything. `--status` still shows every difference.
-- Name each such result. Offer to re-run from the earliest, or from one the author picks.
+- If every phase is `approved`, this covers all results. Otherwise it covers those up to and including the first phase that is not
+  `approved`: that phase runs next, and saving its draft makes the later results `outdated`. If such a later result has
+  another commit, only say so, and that it will have to be approved again. Do not offer it or let the author pick it. If no
+  covered result differs, ask nothing and record nothing.
+- Name each covered result that differs. Offer to re-run from the earliest, or from one the author picks.
 - If they accept, call that phase with `--rerun`. It starts at once without checking again.
 - If they decline, add the current commit as a line in `declined-commits`.
 - If they accept from a later phase than the earliest, they chose to keep the ones before it. That phase is called with
