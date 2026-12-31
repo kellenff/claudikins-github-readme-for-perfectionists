@@ -61,8 +61,9 @@ topics are on the repository page, not in the README. If it cannot be read, or a
 point, write `not checked` instead of a score or a pass.
 
 Then compute the total from the scored dimensions only: divide their weighted sum by the sum of their weights. Say next to the total
-how many of the seven were scored. If none could be scored, there is no total: the README does not count as scored, so try
-another candidate.
+how many of the seven were scored. If none could be scored, there is no total. Open the README again in
+another way, such as its raw address. If that settles nothing either, it counts as a README that could not be opened, and
+`think-tank` tries another candidate.
 
 ## Qualitative Dimensions
 
