@@ -65,7 +65,7 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Delete `5-record.md` but keep `README.draft.md`, then resume. Repeat the other way round | the missing file is named; phase 5 runs |
 | 2 | Set `status: done` in `1-facts.md`, then run phase 2 directly | the file and field are named; it stops |
 | 3 | With phases 1 and 2 both stale, refresh from phase 2, and quit before its draft is saved | the warning returns on resume |
-| 3 | With phases 1 and 2 both stale, refresh from phase 2, and make a new commit before its draft is saved | `declined-commits` has the commit from the warning, not the new one; phase 1 is warned about at the new one |
+| 3 | With phases 1 and 2 both stale, refresh from phase 2, and make a new commit before its draft is saved | `declined-commits` has the commit from the warning, not the new one; phases 1 and 2 are warned about at the new one |
 | 4 | Quit phase 5 at the question about commands, then resume and ask for approval | evidence, omitted claims, earlier answers and exemptions are all listed |
 | 5 | With phase 5 approved, re-run it without Node.js and decline | `5-record.md` is unchanged |
 | 4 | On a case-sensitive file system, run phase 5 and approve in a project with `readme.md` | the project still has only `readme.md`, with the new text |
@@ -112,6 +112,7 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Write `junk` over the current branch's file in `.git/refs/heads/`, then resume. Repeat with that file deleted (in a clone, also from `.git/packed-refs`) | the error is shown, and that changes cannot be detected; it asks before going on |
 | 2 | In a project that is a subfolder of a repository, approve phase 1, delete the repository's `.git/HEAD`, then resume | same |
 | 2 | Commit while a draft waits, decline the refresh, then approve | `commit` is still the one the draft was made from |
+| 2 | Commit while phase 1 waits for the answer about prompt history, then answer and approve the facts | `commit` in `1-facts.md` is the one from before the question; the next phase choice warns about it |
 | 2 | Run phase 2 directly with `1-facts.md` as `draft`. Repeat with `outdated` | it names the result and its state, shows the command, and stops |
 | 2 | Run phase 1 directly with its own draft waiting, then approve | the draft is shown, not redone; after approval it shows the next command and stops |
 | 2 | Answer "none" to "Which items may be public?" | `2-roadmap.md` is `approved` with no items; all are in `private-roadmap.md` |

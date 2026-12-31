@@ -62,7 +62,7 @@ When a run saves its first draft, do these in order, without stopping between th
 1. Set this phase's own result to `outdated`, and then every later result. If one of them, `README.draft.md`, or in
    phase 5 `README.baseline.md`, exists but cannot be read, rename it to `<name>.unreadable-<YYYYMMDD-HHMMSS>` instead, so
    that an old approval cannot come back when it is readable again. Tell the author the new name.
-2. Write the result with `status: draft`, the current commit and today's date.
+2. Write the result with `status: draft`, the commit noted when this run started, and today's date.
 
 If this is interrupted, the same phase runs again. At worst that repeats work; stale work never stays approved.
 
@@ -95,6 +95,10 @@ its `commit`. Phase 2 then starts from the items in both `2-roadmap.md` and `pri
 **The lists in `5-record.md` are saved as things happen, never collected for later.** Write each of these before asking the
 next question or going on: a source the author gives, a claim left out, an answer about a command, a command's result.
 Record an agreed exemption before adding it to the draft. After any other revision, update the lists to match the draft.
+
+At the start of a run, before reading anything outside `.grfp/`, note the current commit as "Commit warning" says. Save that
+one, even if a commit was made since: the content comes from it, and the warning then appears for the newer one. If it is no
+longer known when the draft is saved, save `unknown`.
 
 Starting a phase changes no status. It may write only the ignore file, the `README.baseline` files for an unsaved
 run, the private findings files, and `declined-commits`.
@@ -152,7 +156,7 @@ showing anything. The answer covers every revision until the skill ends. An olde
   fails like this records `commit: unknown`, never `none`.
 - Warn when a `draft` or `approved` result records a commit other than `none` that differs from the current
   one, the current one is not `none`, and `declined-commits` does not list the current one. `unknown` always differs: say
-  that Git failed when that result was saved, so changes since then cannot be ruled out.
+  that the commit of that result is not known, so changes since then cannot be ruled out.
 - If `declined-commits` exists but cannot be read, and the answer decides whether to warn, name the file and the error, and
   stop until the author has restored access or deleted it. `--status` shows the error without stopping.
 - Name each such result. Offer to re-run from the earliest, or from one the author picks.

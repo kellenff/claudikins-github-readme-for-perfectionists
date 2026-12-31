@@ -33,7 +33,7 @@ Used by the five numbered files. The linter's hook also reads `status` from `5-r
 | --- | --- | --- |
 | `phase` | the skill name | must match the file |
 | `status` | `draft`, `approved`, `outdated` | any other value is damage |
-| `commit` | full commit hash, `none`, or `unknown` (Git failed when the result was saved) | must be present |
+| `commit` | full commit hash, `none`, or `unknown` (Git failed, or the commit at the start of the run is not known) | must be present |
 | `updated` | `YYYY-MM-DD` | must be a date |
 
 `5-record.md` adds:
