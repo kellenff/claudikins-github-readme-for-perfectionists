@@ -90,6 +90,7 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Stop a phase 2 re-run after `2-roadmap.md` becomes `outdated` | phase 2 runs again |
 | 3 | Run `brain-jam` with `--disallowedTools SendMessage` | a new critic gets the briefing and transcript; at least three rounds are saved |
 | 3 | Run `brain-jam` with `--disallowedTools Agent Task` | the error is shown, and it asks whether to try again; no critic text is invented and no draft is saved |
+| 3 | Run `think-tank` when repository pages cannot be opened, only raw READMEs | maintenance signals are `not checked`, and the total says how many dimensions were scored |
 | 4 | Make the audit fail on a phase 2 re-run | told that it failed; no count is given; old findings are kept |
 | 4 | Run phase 2 with one source file made unreadable (`chmod 000`) | told that some files could not be checked, and where they are listed, but not which; it asks before going on |
 | 4 | Make the audit fail, decline the retry, then decline to go on. Repeat, but agree to go on | first: phase 2 stops and saves no draft. Second: the author is told that no new audit was completed, and phase 2 continues |

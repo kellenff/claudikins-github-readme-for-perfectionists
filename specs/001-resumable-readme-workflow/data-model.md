@@ -75,7 +75,7 @@ source (`file:line`, command output or author) and a confidence of high, medium 
 critic's strongest objection, and what changed because of it.
 
 **Blueprint**: section plan, badges with what each states, visual plan, and exemplars. Each exemplar has a
-URL, date read, dimension scores and total. If fewer than five were read, it says how many and why.
+URL, date read, dimension scores (each a number or `not checked`) and total. If fewer than five were read, it says how many and why.
 
 **Phase 5 record**:
 

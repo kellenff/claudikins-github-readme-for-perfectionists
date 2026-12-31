@@ -44,7 +44,8 @@ awesome [technology] list
 [similar-tool] alternatives github
 ```
 
-Open each candidate's README with WebFetch, and ask for its structure, badges, visuals, commands and wording. For a GitHub
+Open each candidate's README with WebFetch, and ask for its structure, badges, visuals, commands and wording, and which words from
+the word check in `scoring-rubric.md` its description and introduction use. For a GitHub
 repository, `https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md` gives the README itself. Load either tool with
 `ToolSearch` (`select:WebSearch,WebFetch`) if it is not listed. If this session offers page reading only through an agent, use that
 agent, and count a README as opened only if it reports that it read the page.
@@ -94,7 +95,8 @@ Every research finding should connect to a README section:
 ## Step 3: Score Each README
 
 Follow `scoring-rubric.md` from Step 1: rate each README 1-10 on its seven dimensions, apply its weights and its word check, and
-read the total with its "Score Interpretation".
+read the total with its "Score Interpretation". Its section "What Was Not Checked" covers data that could not be read. Never fill
+in a score or a pass that was not checked.
 
 ---
 
@@ -185,8 +187,8 @@ The body of `4-blueprint.md`, below its frontmatter.
 
 - **URL:** [the address that was opened]
 - **Read:** [YYYY-MM-DD]
-- **Scores:** [value proposition, time to joy, visual quality, structure, SEO signals, badge quality, maintenance signals]
-- **Total:** [weighted total]/10 (word check: [passed, or points deducted])
+- **Scores:** [value proposition, time to joy, visual quality, structure, SEO signals, badge quality, maintenance signals; each a number or `not checked`]
+- **Total:** [weighted total]/10, from [N] of 7 dimensions (word check: [passed, points deducted, or not checked])
 - **Pattern to use:** [in your own words]
 
 ## Anti-Patterns to Avoid

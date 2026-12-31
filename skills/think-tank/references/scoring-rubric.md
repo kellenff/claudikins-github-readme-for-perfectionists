@@ -54,6 +54,15 @@ Look in the description and introduction for every word in [lexicon.json](../../
 its forms. If any appears there, **deduct 2 points** from the total. Popular documentation can still be lazy, and it should
 not be copied.
 
+## What Was Not Checked
+
+Score a dimension, and pass the word check, only from data that you fetched. Look for the missing data first: maintenance signals and
+topics are on the repository page, not in the README. If it cannot be read, or an answer is only a summary that does not settle the
+point, write `not checked` instead of a score or a pass.
+
+Then compute the total from the scored dimensions only: divide their weighted sum by the sum of their weights. Say next to the total
+how many of the seven were scored.
+
 ## Qualitative Dimensions
 
 ### 1. Value Proposition (20%)

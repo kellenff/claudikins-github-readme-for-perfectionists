@@ -77,7 +77,8 @@ Then it saves the debate and three angles as a draft before asking. The chosen
 angle, strongest objection and its effect are added when the author chooses, in the write that sets `approved`.
 
 **`think-tank`**: opens candidates until five are scored. It may stop below five only after at least ten
-candidates were tried, or searches stop giving new ones. With none readable, it plans from project type.
+candidates were tried, or searches stop giving new ones. With none readable, it plans from project type. A dimension
+or word check whose data could not be read is saved as `not checked`, never as a score or a pass.
 
 **`pen-wielding`**, in order:
 
