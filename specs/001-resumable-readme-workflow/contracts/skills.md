@@ -82,7 +82,8 @@ candidates were tried, or searches stop giving new ones. With none readable, it 
 3. Start the run as in [state.md](./state.md), and draft. Leave out unsourced claims. Cross-check the draft against the saved
    results.
 4. Save the draft with the whole save sequence, then act on any feedback from the hook.
-5. Compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
+5. Compare the commands in the draft with *Commands* in `5-record.md`: add missing ones as `not-asked`, and remove entries
+   that the draft no longer has. Then compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
    remove it if the author declines. Never add an exemption without agreement.
 6. Check: run the linter, fix the text until it exits 0, and set `checked` as in state.md.
 7. Ask which of the `not-asked` commands may run. Fix a failure and, with permission, run it again, or remove it, unless

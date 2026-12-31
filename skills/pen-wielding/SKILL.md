@@ -67,9 +67,15 @@ and note it for *Omitted claims*. Then work through "Checks against saved result
 
 Save the draft and its record with all the steps under "Saving a new draft", including the ones for phase 5.
 
-### 5. Compare the exemptions
+### 5. Compare the draft with its record
 
-Exemptions are the comments `<!-- grfp-allow: word -->`, which permits a word in the whole file, and
+The author can edit the draft at any time, so do this for a resumed draft too.
+
+**Commands.** Find every command in the draft that a reader is told to run, and compare them with *Commands* in `5-record.md`. Add
+each one that is not listed there as `not-asked`; a command whose text changed is a new one. Remove entries for commands that are no
+longer in the draft. Save the record before going on.
+
+**Exemptions.** These are the comments `<!-- grfp-allow: word -->`, which permits a word in the whole file, and
 `<!-- grfp-lint-disable -->` with `<!-- grfp-lint-enable -->`, which switch checking off for a region.
 
 Find them all in the draft, and compare them with *Exemptions* in `5-record.md`. Ask the author about each one that is not
