@@ -73,8 +73,8 @@ The author can edit the draft at any time, so do this for a resumed draft too. F
 step 8 uses it to find later edits, whoever made them.
 
 **Commands.** Find every command in the draft that a reader is told to run, and compare them with *Commands* in `5-record.md`. Add
-each one that is not listed there as `not-asked`; a command whose text changed is a new one. Remove entries for commands that are no
-longer in the draft. Save the record before going on.
+each one that is not listed there as `not-asked`; a command whose text changed is a new one. Remove an
+entry only if its command was taken out of the draft, not if it was run to source a claim. Save the record before going on.
 
 **Exemptions.** These are the comments `<!-- grfp-allow: word -->`, which permits a word in the whole file, and
 `<!-- grfp-lint-disable -->` with `<!-- grfp-lint-enable -->`, which switch checking off for a region.
