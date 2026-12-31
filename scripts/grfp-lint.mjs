@@ -361,8 +361,8 @@ function isBadge(address) {
     || segments.includes('badge') || segments.includes('badges') || /badge\.(?:svg|png)$/.test(pathname);
 }
 
-/** Elements with everything inside them. An unclosed one is only a tag, unless `open` lets it run to the end. */
-const elements = (text, name, open = false) => {
+/** Elements with everything inside them. An unclosed one is only a tag, unless `open` says where one that starts there ends. */
+const elements = (text, name, open) => {
   const out = [];
   let depth = 0;
   let start;
@@ -371,7 +371,7 @@ const elements = (text, name, open = false) => {
     if (match[0][1] !== '/') { if (depth++ === 0) start = at; }
     else if (depth && --depth === 0) out.push({ start, end });
   }
-  if (depth && open) out.push({ start, end: text.length });
+  if (depth && open) out.push({ start, end: open(start) });
   return out;
 };
 
@@ -510,7 +510,9 @@ export function lint(input, lexicon) {
   const struck = [
     ...inBlocks(STRUCK_TWICE),
     ...inBlocks(STRUCK_ONCE),
-    ...elements(prose, 'del', true), ...elements(prose, 's', true),
+    // As in a browser: an unclosed <s> goes on to the end of the page, but a <del> ends with the paragraph, heading or table around it.
+    ...elements(prose, 'del', (at) => [...scan.paragraphs, ...headings, ...scan.tables].find((b) => b.start <= at && at < b.end)?.end ?? prose.length),
+    ...elements(prose, 's', () => prose.length),
   ];
   prose = mask(prose, struck);
   const headingSource = mask(text, [...scan.comments, ...regions, ...struck]);
