@@ -69,7 +69,8 @@ Save the draft and its record with all the steps under "Saving a new draft", inc
 
 ### 5. Compare the draft with its record
 
-The author can edit the draft at any time, so do this for a resumed draft too.
+The author can edit the draft at any time, so do this for a resumed draft too. First run `cksum` on the draft and note the result:
+step 8 uses it to find later edits, whoever made them.
 
 **Commands.** Find every command in the draft that a reader is told to run, and compare them with *Commands* in `5-record.md`. Add
 each one that is not listed there as `not-asked`; a command whose text changed is a new one. Remove entries for commands that are no
@@ -102,11 +103,13 @@ stop and wait. Run only those the author allows, in a way that leaves the projec
 
 ### 8. Repeat after a change
 
-If the draft changed since the last check, do steps 5 and 6 again, then step 7 for any new command.
+Run `cksum` on the draft. If the result is not the one noted at the start of step 5, or that one is no longer known, set `checked: no`,
+and do steps 5 to 8 again. Never rely on remembering whether the draft changed: the author may have edited it while you waited.
 
 ### 9. Ask for approval
 
-First run `cksum` on the draft and note the result for publishing. Then make sure that `checked` describes the current text, as
+First run `cksum` on the draft. If the result is not the one from step 5, go back to step 8. It is also the one that publishing
+compares with. Then make sure that `checked` describes the current text, as
 "Check status of the draft" says. If that changes the draft, start this step again. Then read the draft from disk, show it,
 and list from `5-record.md`:
 

@@ -82,14 +82,14 @@ candidates were tried, or searches stop giving new ones. With none readable, it 
 3. Start the run as in [state.md](./state.md), and draft. Leave out unsourced claims. Cross-check the draft against the saved
    results.
 4. Save the draft with the whole save sequence, then act on any feedback from the hook.
-5. Compare the commands in the draft with *Commands* in `5-record.md`: add missing ones as `not-asked`, and remove entries
+5. Note the draft's `cksum`. Compare the commands in the draft with *Commands* in `5-record.md`: add missing ones as `not-asked`, and remove entries
    that the draft no longer has. Then compare the exemption comments in the draft with *Exemptions* in `5-record.md`. Ask about any that is not recorded, and
    remove it if the author declines. Never add an exemption without agreement.
 6. Check: run the linter, fix the text until it exits 0, and set `checked` as in state.md.
 7. Ask which of the `not-asked` commands may run. Fix a failure and, with permission, run it again, or remove it, unless
    the author keeps it. A declined command becomes `not-run`.
-8. If the draft changed since the last check, repeat steps 5 and 6, then step 7 for any new command.
-9. Note the draft's `cksum`, so that a later edit is not published unseen. Ask for approval and list: the check result, exemptions, commands not run, failed commands kept, and omitted claims, so
+8. If the draft's `cksum` is not the one from step 5, set `checked: no` and repeat steps 5 to 8.
+9. Compare the draft's `cksum` with step 5 again, and keep it, so that a later edit is not published unseen. Ask for approval and list: the check result, exemptions, commands not run, failed commands kept, and omitted claims, so
    the author can supply a source.
 10. Publish as in state.md, then show the same lists as the final summary. Say that `README.md` was written only if it was.
 

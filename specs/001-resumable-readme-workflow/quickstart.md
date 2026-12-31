@@ -93,6 +93,7 @@ On a small project with `claude --plugin-dir .`:
 | 4 | Make the audit fail, decline the retry, then decline to go on. Repeat, but agree to go on | first: phase 2 stops and saves no draft. Second: the author is told that no new audit was completed, and phase 2 continues |
 | 5 | Add an unrecorded `grfp-allow` comment that hides a banned word to a waiting draft, resume, and decline it | the comment is removed, and the word is fixed before approval is requested |
 | 5 | Add a new command by hand to a waiting draft, resume, and decline to run it | it is asked about; it is `not-run`, and is listed at approval and in the final summary |
+| 5 | Add a banned word to `README.draft.md` while phase 5 waits for the answer about the commands, then answer | the draft is checked again, and the word is fixed before approval is requested |
 | 4 | Mark one of three roadmap items public, then approve | `2-roadmap.md` has only that item; the other two are in `private-roadmap.md` |
 | 5 | Make `README.md` differ from the draft just after it is written in publishing | the difference is shown, and it asks before replacing it. If accepted, the draft is copied, compared and checked before approval is recorded. If declined, the file and `status: draft` stay |
 | 4 | Quit phase 2 while the audit runs, in a Git project | `git status` shows nothing from `.grfp/` |
