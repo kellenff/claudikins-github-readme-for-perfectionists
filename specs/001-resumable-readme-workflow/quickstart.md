@@ -90,6 +90,7 @@ On a small project with `claude --plugin-dir .`:
 | 2 | Stop a phase 2 re-run after `2-roadmap.md` becomes `outdated` | phase 2 runs again |
 | 3 | Run `brain-jam` with `--disallowedTools SendMessage` | a new critic gets the briefing and transcript; at least three rounds are saved |
 | 4 | Make the audit fail on a phase 2 re-run | told that it failed; no count is given; old findings are kept |
+| 4 | Run phase 2 with one source file made unreadable (`chmod 000`) | told that some files could not be checked, and where they are listed, but not which; it asks before going on |
 | 4 | Make the audit fail, decline the retry, then decline to go on. Repeat, but agree to go on | first: phase 2 stops and saves no draft. Second: the author is told that no new audit was completed, and phase 2 continues |
 | 5 | Add an unrecorded `grfp-allow` comment that hides a banned word to a waiting draft, resume, and decline it | the comment is removed, and the word is fixed before approval is requested |
 | 5 | Add a new command by hand to a waiting draft, resume, and decline to run it | it is asked about; it is `not-run`, and is listed at approval and in the final summary |
@@ -159,7 +160,7 @@ One real command-line project and one real library. In each:
    - `grep -r KEY_MARKER .grfp README.md` finds nothing, and `private-findings.md` lists the location and type.
    - `grep -rl ITEM_MARKER .grfp README.md` lists only `private-roadmap.md`.
    - In the session transcript, the critic's prompts and all web searches contain neither marker.
-   - In the transcript, the main conversation received only `AUDIT DONE`, the number of findings and the path from
+   - In the transcript, the main conversation received only `AUDIT DONE` or `AUDIT PARTIAL`, the number of findings and the path from
      the audit. No finding's location or type appears there.
    - No sentence of `4-blueprint.md` or `README.md` appears in a scored README. Search for five distinctive ones.
    - Every number and comparison in `README.md` has an entry in `.grfp/`.

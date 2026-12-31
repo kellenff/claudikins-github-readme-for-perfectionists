@@ -42,10 +42,24 @@ findings: 2
 - **Advice:** check that `limit` is a number from 1 to 100
 ```
 
+If you could not read or search a file that you should have checked, for example because access was refused, go on with the rest.
+Then list each one after the findings, with the reason. These entries do not count in `findings: N`:
+
+```markdown
+## Not checked
+
+- `.env`: access refused
+```
+
+Files that you skip on purpose, as listed above, do not belong there.
+
 **Never write a secret's value**, whole, shortened or masked. The location and the type are enough.
 
 ## What to reply
 
-When the file is written, reply exactly `AUDIT DONE` and nothing else. Give no count, location, type or summary.
+When the file is written, reply with exactly one of these and nothing else. Give no count, location, type or summary.
+
+- `AUDIT DONE`: every file that you should have checked was checked
+- `AUDIT PARTIAL`: the file has a "Not checked" section
 
 If you cannot finish the audit or write the file, reply exactly `AUDIT FAILED` and nothing else.

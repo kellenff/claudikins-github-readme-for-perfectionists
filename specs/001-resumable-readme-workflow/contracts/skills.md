@@ -49,7 +49,9 @@ themes, never quotes. If the author declines, it does not open the file and reco
 2. Start `claudikins-grfp:security-auditor` and wait for it.
 3. Read the count with `sed -n '1s/^findings: \([0-9][0-9]*\)$/\1/p'` on `private-findings.new.md`. It prints only
    digits, or nothing if line 1 holds anything else. The audit succeeded only if this prints a number and the reply is
-   exactly `AUDIT DONE`. Then rename that file to `private-findings.md`, and tell the author the count and path.
+   exactly `AUDIT DONE` or `AUDIT PARTIAL`. Then rename that file to `private-findings.md`, and tell the author the count and
+   path. After `AUDIT PARTIAL`, also say that some files could not be checked and are listed in that file, and ask whether to
+   go on or run the audit again.
 4. Otherwise say that the audit failed, never a count, and offer to retry. Do not open the file to find out why. If
    `private-findings.md` exists, it stays, and the author is told that it is from an earlier run. If the author declines to
    retry, say that no new audit was completed and ask whether to go on without one. Continue only if they agree; otherwise
@@ -101,6 +103,6 @@ after every answer, so quitting at any question loses none of them.
 | Agent | Tools | Input | Output |
 | --- | --- | --- | --- |
 | `voice-critic` | none (`tools: []`) | briefing in the prompt | its argument; a pragmatist who doubts hype and speaks for the target reader |
-| `security-auditor` | Read, Grep, Glob, Write | absolute project path | writes `private-findings.new.md`; replies exactly `AUDIT DONE` |
+| `security-auditor` | Read, Grep, Glob, Write | absolute project path | writes `private-findings.new.md`; replies exactly `AUDIT DONE`, `AUDIT PARTIAL` or `AUDIT FAILED` |
 
 Both use `model: inherit`. The auditor may open secret files, never records a value, and writes nothing else.

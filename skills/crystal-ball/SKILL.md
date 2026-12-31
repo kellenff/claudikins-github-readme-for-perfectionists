@@ -74,8 +74,11 @@ An agent does this, so that no finding enters this conversation. Do not look for
    sed -n '1s/^findings: \([0-9][0-9]*\)$/\1/p' "<project>/.grfp/private-findings.new.md"
    ```
 
-   The audit succeeded only if this prints a number and the agent's reply is exactly `AUDIT DONE`. Then rename the file to
-   `private-findings.md`, and tell the author only how many findings there are and where to read them.
+   The audit succeeded only if this prints a number and the agent's reply is exactly `AUDIT DONE` or `AUDIT PARTIAL`. Then rename
+   the file to `private-findings.md`, and tell the author only how many findings there are and where to read them.
+
+   After `AUDIT PARTIAL`, also say that some files could not be checked, and that the end of that file lists them. Do not say which.
+   Ask whether to go on, or to run the audit again once those files can be read. Then stop and wait.
 4. Otherwise say that the audit failed, give no count, and offer to try again. Do not open the file to find out why. If an
    older `private-findings.md` exists, leave it and say that it is from an earlier run. Then stop and wait.
 

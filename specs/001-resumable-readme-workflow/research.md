@@ -36,7 +36,7 @@ a throwaway plugin. "Documented" means read in the Claude Code docs, partly thro
 ## R4. The security audit runs in its own agent
 
 - **Decision**: add `agents/security-auditor.md` with `Read, Grep, Glob, Write`. It writes
-  `.grfp/private-findings.new.md`, whose first line is `findings: N`, and replies only `AUDIT DONE`.
+  `.grfp/private-findings.new.md`, whose first line is `findings: N`, and replies only `AUDIT DONE`, or `AUDIT PARTIAL` if it could not check every file.
   `crystal-ball` extracts only the digits on line 1, never opens the file, and renames it to
   `private-findings.md` only after a complete audit. A failed re-run therefore cannot pass off an old count as new.
 - **Rationale**: Tested. The planted key was found and recorded by location and type. Its value appeared
